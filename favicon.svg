@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 84">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb3d9"/>
+      <stop offset=".5" stop-color="#ff5fa2"/>
+      <stop offset="1" stop-color="#ff2e93"/>
+    </linearGradient>
+  </defs>
+  <rect width="72" height="84" rx="16" fill="#0a060c"/>
+  <path d="M36 5 63 13.5V38c0 17.7-12 31.8-27 40C21 69.8 9 55.7 9 38V13.5L36 5Z" fill="#170c1a" stroke="url(#g)" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M22.8 41.2c-2.3-4.4-2.1-9.1-.8-12.1.4-.9.4-1.6.2-2.5l-1.8-8.2c-.2-1 .8-1.6 1.6-1.2l9.5 5.2c3.4-.9 6.9-.9 10.3 0l9.5-5.2c.9-.4 1.8.3 1.6 1.2l-1.8 8.2c-.2.9-.2 1.6.2 2.5 1.3 3 1.5 7.7-.8 12.1-2.3 4.4-7.2 6.9-13.9 6.9s-11.6-2.5-13.9-6.9Z" fill="url(#g)"/>
+  <ellipse cx="28.5" cy="35.6" rx="3" ry="4.2" fill="#170c1a"/>
+  <ellipse cx="43.5" cy="35.6" rx="3" ry="4.2" fill="#170c1a"/>
+  <path d="M32.6 42.2c.9 1 1.9 1.5 3.4 1.5s2.5-.5 3.4-1.5c-1-.7-2.1-1-3.4-1s-2.4.3-3.4 1Z" fill="#170c1a"/>
+  <text x="36" y="71.5" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="12.5" letter-spacing=".5" fill="#ffd0e7">911</text>
+</svg>
