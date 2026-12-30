@@ -19,6 +19,40 @@
     help: { name: 'Помощь новичкам', short: 'Помощь', icon: '🧭' },
   };
   const CAT_ORDER = ['news', 'recruit', 'fleet', 'events', 'talk', 'help'];
+  const DEFAULT_RECRUIT_TEMPLATE = `🐾 Заявка в клан «ВОЗБУЖДЁННЫЕ КИСКИ»\n\n1. Ник в Roblox:\n2. Сколько тебе лет:\n3. Любимая машина в Bobruisk RP:\n4. Опыт в ролевых играх:\n5. Почему хочешь вступить именно к нам:\n6. Готов(а) ездить на розовом Porsche 911 и выбираться на сборы:\n7. Откуда о нас узнал(а):\n\nДополнительно о себе:`;
+  const DEFAULT_RULES = {
+    intro: 'Коротко о том, как у нас принято общаться. Правила действуют на всём форуме «ВОЗБУЖДЁННЫХ КИСОК».',
+    items: [
+      { title: 'Уважение', text: 'Уважаем друг друга — без оскорблений, травли и токсичности.' },
+      { title: 'Без спама', text: 'Без спама, флуда и рекламы не по теме.' },
+      { title: 'Темы по разделам', text: 'Создавай темы в подходящем разделе. Заявки в клан — только в разделе «Набор в клан».' },
+      { title: 'Модерация', text: 'Закреплять, закрывать и переносить темы могут помощники, кураторы и владелец форума.' },
+      { title: 'Розовый 911', text: 'Автопарк клана — только Porsche 911 и только розовые оттенки из палитры. Номер должен быть уникальным.' },
+    ],
+  };
+  const DEFAULT_THEME = { accent: '#ff2e93', accentSoft: '#ff7eb6', accentDeep: '#c2256f', bg: '#09050b', customCss: '' };
+  const DEFAULT_TEXTS = {
+    heroBadge: 'Официальный форум клана · Bobruisk RP',
+    heroTitle1: 'ВОЗБУЖДЁННЫЕ',
+    heroTitle2: 'КИСКИ',
+    heroLead: 'Чёрно-розовый клан для тех, кто заводится с пол-оборота. Общайся на форуме, собирайся с нами в Bobruisk RP и забирай свой розовый Porsche 911.',
+    ticker: ['Porsche 911', 'Только розовые', 'Bobruisk RP', 'ВОЗБУЖДЁННЫЕ КИСКИ', 'Чёрный + розовый', 'Pink power', 'Сборы каждую неделю', 'Мяу-мяу, поехали'],
+    footerText: 'Чёрно-розовый клан в Bobruisk RP. Розовые Porsche 911 у каждого, дружное общение и форум, который живёт круглосуточно.',
+    footerNote: 'Не связан с Roblox Corporation или DevStudioRBX. Сделано с 💗 для Bobruisk RP.',
+  };
+  const DEFAULT_HTML = { top: '', bottom: '' };
+  const ACCESS_LEVELS = [
+    { value: 0, name: 'Участник', short: 'Участник', desc: 'Общение, темы, ответы, лайки и свой розовый Porsche 911.' },
+    { value: 10, name: 'Помощник', short: 'Помощник', desc: 'Модерация тем и ответов: редактирование, закрепление, закрытие и удаление.' },
+    { value: 50, name: 'Куратор', short: 'Куратор', desc: 'Всё от помощника + управление участниками ниже своего уровня, разделами и правилами.' },
+    { value: 100, name: 'Владелец', short: 'Владелец', desc: 'Полный доступ: оформление, тексты, HTML/CSS, виджеты, права и любые настройки форума.' },
+  ];
+  const THEME_PRESETS = [
+    { name: 'Неоновая роза', accent: '#ff2e93', accentSoft: '#ff7eb6', accentDeep: '#c2256f', bg: '#09050b' },
+    { name: 'Малиновый закат', accent: '#ff4d6d', accentSoft: '#ff9bb3', accentDeep: '#c9184a', bg: '#0b0508' },
+    { name: 'Лавандовая ночь', accent: '#d946ef', accentSoft: '#f0abfc', accentDeep: '#a21caf', bg: '#09060f' },
+    { name: 'Королевский пурпур', accent: '#b84dff', accentSoft: '#d8a6ff', accentDeep: '#7c2dbb', bg: '#08050d' },
+  ];
   const ROLES = ['Лидер клана', 'Зам лидера', 'Офицер автопарка', 'Офицер', 'Механик', 'Рекрутер', 'Боец', 'Новобранец'];
   const MODELS = ['911 Carrera', '911 Carrera S', '911 Carrera 4S', '911 Targa 4S', '911 Turbo S', '911 Turbo 50 Years', '911 GT3', '911 GT3 RS', '911 Dakar', '911 Sport Classic'];
   const SHADES = [
@@ -63,6 +97,16 @@
     alert: '<path d="M12 4 2.8 20h18.4L12 4Z"/><path d="M12 10v4M12 17v.5"/>',
     car: '<path d="M4 16v-3.2L6.4 7h11.2L20 12.8V16"/><path d="M3 16h18v3h-3v-2H6v2H3v-3Z"/><circle cx="7.5" cy="15" r="1" fill="currentColor" stroke="none"/><circle cx="16.5" cy="15" r="1" fill="currentColor" stroke="none"/>',
     paw: '<circle cx="7" cy="9" r="1.8"/><circle cx="12" cy="6.5" r="1.8"/><circle cx="17" cy="9" r="1.8"/><path d="M12 11c-2.6 0-5 2.2-5 4.5 0 1.6 1.2 2.5 2.7 2.5.9 0 1.6-.4 2.3-.4s1.4.4 2.3.4c1.5 0 2.7-.9 2.7-2.5 0-2.3-2.4-4.5-5-4.5Z"/>',
+    palette: '<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2.5-1 2.5-2.2 0-.6-.2-1-.6-1.5-.4-.4-.6-.8-.6-1.3 0-1.1.9-2 2-2h2.2A3.5 3.5 0 0 0 21 10.5C21 6.4 17 3 12 3Z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="10" cy="7.2" r="1"/><circle cx="14.2" cy="7.2" r="1"/><circle cx="16.6" cy="10.3" r="1"/>',
+    code: '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
+    layout: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9 9v11"/>',
+    list: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+    settings: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+    crown: '<path d="m3 7 4.5 4L12 5l4.5 6L21 7l-2 11H5L3 7Z"/><path d="M5 21h14"/>',
+    up: '<path d="m6 15 6-6 6 6"/>',
+    down: '<path d="m6 9 6 6 6-6"/>',
+    widget: '<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/>',
+    download: '<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
   };
   function icon(name, cls = '') {
     return `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
@@ -92,6 +136,13 @@
     r = Math.round((t - r) * a + r); g = Math.round((t - g) * a + g); b = Math.round((t - b) * a + b);
     return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
   }
+  function hexToRgba(hex, a) {
+    const s = String(hex || '').replace('#', '');
+    const n = parseInt(s.length === 3 ? s.split('').map((x) => x + x).join('') : s, 16);
+    if (isNaN(n)) return `rgba(255, 46, 147, ${a})`;
+    return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
+  }
+  function isHexColor(v) { return /^#[0-9a-fA-F]{6}$/.test(String(v || '')); }
   function storeGet(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
   function storeSet(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} }
 
@@ -199,6 +250,7 @@
     ready: false, loading: true, error: null,
     token: storeGet(TOKEN_KEY), me: null,
     users: {}, threads: [], replies: [], cars: [],
+    cats: [], settings: {},
     route: { name: 'home', query: {} },
     authTab: 'login',
   };
@@ -206,13 +258,85 @@
   const viewed = new Set();
 
   function me() { return S.users[S.me] || null; }
-  function isAdmin() { const u = me(); return !!(u && u.admin); }
+  function mergeSetting(def, val) {
+    if (Array.isArray(def)) return Array.isArray(val) ? val : def;
+    if (def && typeof def === 'object') {
+      if (!val || typeof val !== 'object' || Array.isArray(val)) return { ...def };
+      const out = { ...def };
+      Object.keys(val).forEach((k) => { if (val[k] !== undefined && val[k] !== null) out[k] = val[k]; });
+      return out;
+    }
+    return val === undefined || val === null ? def : val;
+  }
+  function cfg(key, def) { return mergeSetting(def, S.settings ? S.settings[key] : null); }
+  function adminLevel(u) {
+    const user = u === undefined ? me() : u;
+    if (!user) return 0;
+    const n = Number(user.admin_level) || 0;
+    return n > 0 ? n : (user.admin ? 10 : 0);
+  }
+  function levelInfo(level) {
+    const l = Number(level) || 0;
+    let best = ACCESS_LEVELS[0];
+    ACCESS_LEVELS.forEach((x) => { if (l >= x.value) best = x; });
+    return best;
+  }
+  function levelName(level) { return levelInfo(level).name; }
+  function isAdmin() { return adminLevel() >= 10; }
+  function canModerate() { return adminLevel() >= 10; }
+  function canManage() { return adminLevel() >= 50; }
+  function isOwner() { return adminLevel() >= 100; }
+  /* Кем может управлять администратор: строго младшие по уровню;
+     владелец (100) — ещё и другими владельцами, созданными позже него
+     (старший владелец всегда защищён от остальных). */
+  function canManageTarget(target) {
+    const l = adminLevel();
+    if (!target || !target.id || l < 50) return false;
+    if (target.id === S.me) return true;
+    const tl = adminLevel(target);
+    if (tl < l) return true;
+    if (l >= 100 && tl >= 100) {
+      const actor = me();
+      if (!actor) return false;
+      const ac = actor.created_at ? Date.parse(actor.created_at) : 0;
+      const tc = target.created_at ? Date.parse(target.created_at) : 0;
+      if (ac && tc && ac !== tc) return ac < tc;
+      return String(actor.id) < String(target.id);
+    }
+    return false;
+  }
+  function canEditTarget(target) { return canManageTarget(target); }
+  function canResetTarget(target) { return canManageTarget(target); }
+  function canDeleteTarget(target) {
+    return !!target && !!target.id && target.id !== S.me && adminLevel() >= 50 && canManageTarget(target);
+  }
+  function canBanTarget(target) {
+    return !!target && !!target.id && target.id !== S.me && adminLevel() >= 50 && canManageTarget(target);
+  }
+  function canAssignLevel(newLevel, target) {
+    const l = adminLevel();
+    const lv = Number(newLevel);
+    if (l < 50 || ![0, 10, 50, 100].includes(lv)) return false;
+    if (target && target.id === S.me) return false;
+    if (l >= 100) return true;
+    return lv < l;
+  }
   function getUser(id) {
     return S.users[id] || {
       id, nick: 'Бывший участник', role: '', bio: '', status: '', roblox_nick: '', avatar: '', banner: '',
-      admin: false, banned: false, created_at: null, last_seen: null, _ghost: true,
+      admin: false, admin_level: 0, nick_color: '', prefix: '', banned: false, created_at: null, last_seen: null, _ghost: true,
     };
   }
+  function getCats() {
+    if (Array.isArray(S.cats) && S.cats.length) {
+      return S.cats.slice().sort((a, b) => (Number(a.position) || 0) - (Number(b.position) || 0));
+    }
+    return CAT_ORDER.map((key, i) => ({
+      key, name: CATS[key].name, short: CATS[key].short, icon: CATS[key].icon,
+      description: '', position: i + 1, closed: false, template: key === 'recruit' ? DEFAULT_RECRUIT_TEMPLATE : '',
+    }));
+  }
+  function catByKey(key) { return getCats().find((c) => c.key === key) || null; }
   function userThreads(id) { return S.threads.filter((t) => t.author_id === id); }
   function userReplies(id) { return S.replies.filter((r) => r.author_id === id); }
   function getUserCar(id) { return S.cars.find((c) => c.owner_id === id) || null; }
@@ -235,7 +359,7 @@
     });
   }
   function visibleUsers() {
-    return Object.values(S.users).filter((u) => !u.banned || isAdmin());
+    return Object.values(S.users).filter((u) => !u.banned || canModerate());
   }
 
   /* ---------- API ---------- */
@@ -271,8 +395,12 @@
       S.threads = data.threads || [];
       S.replies = data.replies || [];
       S.cars = data.cars || [];
+      S.cats = Array.isArray(data.categories) ? data.categories : [];
+      S.settings = data.settings && typeof data.settings === 'object' ? data.settings : {};
       S.me = data.session || null;
       S.ready = true; S.error = null;
+      applyTheme();
+      applyChrome();
     } catch (e) {
       if (!S.ready) { S.error = e.message || 'Не удалось загрузить форум.'; }
       else if (!opts.silent) toast(e.message || 'Не удалось обновить данные.', 'error');
@@ -281,6 +409,69 @@
     }
     renderAuthArea();
     render({ keepScroll: !!opts.keepScroll });
+  }
+
+  /* ---------- Оформление, HTML-блоки и виджеты ---------- */
+  function applyTheme() {
+    const theme = cfg('theme', DEFAULT_THEME);
+    const accent = isHexColor(theme.accent) ? theme.accent : DEFAULT_THEME.accent;
+    const accentSoft = isHexColor(theme.accentSoft) ? theme.accentSoft : DEFAULT_THEME.accentSoft;
+    const accentDeep = isHexColor(theme.accentDeep) ? theme.accentDeep : DEFAULT_THEME.accentDeep;
+    const bg = isHexColor(theme.bg) ? theme.bg : DEFAULT_THEME.bg;
+    let vars = document.getElementById('kiski-theme-vars');
+    if (!vars) { vars = document.createElement('style'); vars.id = 'kiski-theme-vars'; document.head.appendChild(vars); }
+    vars.textContent = `
+      :root{--pink:${accent};--pink-2:${accentSoft};--pink-3:${shade(accentSoft, 0.26)};--pink-deep:${accentDeep};--bg:${bg};--bg-2:${shade(bg, 0.05)};--line-2:${hexToRgba(accent, 0.28)};}
+      body,.bg-decor{background-color:var(--bg);}
+      .topbar{background:${hexToRgba(bg, 0.86)};}
+      .btn-primary{background:linear-gradient(135deg, var(--pink) 0%, ${accentSoft} 58%, ${shade(accentSoft, 0.22)} 100%);}
+      .pill.active,.auth-tab.active{background:linear-gradient(135deg, var(--pink), ${shade(accent, 0.16)});}
+      .grad{background:linear-gradient(100deg, ${shade(accentSoft, 0.35)} 0%, ${accent} 55%, ${accentDeep} 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    `;
+    let css = document.getElementById('kiski-custom-css');
+    if (!css) { css = document.createElement('style'); css.id = 'kiski-custom-css'; document.head.appendChild(css); }
+    css.textContent = String(theme.customCss || '');
+    const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', bg);
+  }
+  function getWidgets() {
+    const w = cfg('widgets', []);
+    return Array.isArray(w) ? w.filter((x) => x && typeof x === 'object') : [];
+  }
+  function widgetCard(w, extra = '') {
+    const title = w.title ? `<h3>${icon('widget')} ${esc(w.title)}</h3>` : '';
+    return `<section class="widget-card ${extra}">${title}<div class="widget-html">${w.html || ''}</div></section>`;
+  }
+  function renderSidebarWidgets() {
+    const list = getWidgets().filter((w) => (w.position || 'sidebar') === 'sidebar');
+    return list.map((w) => widgetCard(w, 'widget-side')).join('');
+  }
+  function renderHomeWidgets() {
+    const list = getWidgets().filter((w) => w.position === 'home');
+    if (!list.length) return '';
+    return `<section class="section home-widgets-section"><div class="container"><div class="home-widgets">${list.map((w) => widgetCard(w, 'widget-home')).join('')}</div></div></section>`;
+  }
+  function applyChrome() {
+    if (!S.ready) return;
+    const texts = cfg('texts', DEFAULT_TEXTS);
+    const html = cfg('html', DEFAULT_HTML);
+    const widgets = getWidgets();
+    const cats = getCats();
+    const ft = document.getElementById('footer-text'); if (ft) ft.textContent = texts.footerText || '';
+    const fn = document.getElementById('footer-note'); if (fn) fn.textContent = texts.footerNote || '';
+    const fcats = document.getElementById('footer-cats');
+    if (fcats) {
+      fcats.innerHTML = cats.map((c) => `<a href="${forumHash({ cat: c.key })}">${esc(c.icon || '💬')} ${esc(c.name)}${c.closed ? ' · закрыт' : ''}</a>`).join('');
+    }
+    const adminLink = document.getElementById('footer-admin-link'); if (adminLink) adminLink.hidden = !canModerate();
+    const mobileAdmin = document.getElementById('mobile-admin-link'); if (mobileAdmin) mobileAdmin.hidden = !canModerate();
+    const top = document.getElementById('html-top-slot'); if (top) top.innerHTML = html.top || '';
+    const bottom = document.getElementById('html-bottom-slot'); if (bottom) bottom.innerHTML = html.bottom || '';
+    const fw = document.getElementById('footer-widgets');
+    if (fw) {
+      const list = widgets.filter((w) => w.position === 'footer' && (w.title || w.html));
+      fw.innerHTML = list.length ? `<div class="footer-widgets-grid">${list.map((w) => widgetCard(w, 'widget-footer')).join('')}</div>` : '';
+      fw.hidden = !list.length;
+    }
   }
 
   /* ---------- Тосты и модальные окна ---------- */
@@ -357,17 +548,43 @@
     if (!link) return `<span class="${cls}" aria-hidden="true">${inner}</span>`;
     return `<a class="${cls}" href="#/user/${esc(u.id)}" title="${esc(u.nick || '')}">${inner}</a>`;
   }
-  function catName(key) { return (CATS[key] && CATS[key].name) || key || 'Разное'; }
-  function catIcon(key) { return (CATS[key] && CATS[key].icon) || '💬'; }
+  function userColor(u) { return u && isHexColor(u.nick_color) ? u.nick_color : ''; }
+  function nickSpan(u, extra = '') {
+    const c = userColor(u);
+    return `<span class="nick ${extra}"${c ? ` style="color:${c}"` : ''}>${esc((u && u.nick) || '')}</span>`;
+  }
+  function nickLink(u, extra = '') {
+    const c = userColor(u);
+    return `<a class="nick-link ${extra}" href="#/user/${esc(u.id)}"${c ? ` style="color:${c}"` : ''}>${esc(u.nick || '')}</a>`;
+  }
+  function prefixBadge(u) {
+    return u && u.prefix ? `<span class="badge badge-prefix">${esc(u.prefix)}</span>` : '';
+  }
+  function adminBadge(u) {
+    const l = adminLevel(u);
+    return l >= 10 ? `<span class="badge badge-admin">${icon('shield')} ${esc(levelName(l))}</span>` : '';
+  }
+  function catName(key) { const c = catByKey(key); return c ? c.name : ((CATS[key] && CATS[key].name) || key || 'Разное'); }
+  function catShort(key) { const c = catByKey(key); return c ? (c.short || c.name) : ((CATS[key] && CATS[key].short) || catName(key)); }
+  function catIcon(key) { const c = catByKey(key); return (c && c.icon) || (CATS[key] && CATS[key].icon) || '💬'; }
+  function catClosed(key) { const c = catByKey(key); return !!(c && c.closed); }
+  function catTemplate(key) { const c = catByKey(key); return c ? (c.template || '') : (key === 'recruit' ? DEFAULT_RECRUIT_TEMPLATE : ''); }
+  function recruitCat() {
+    const cats = getCats();
+    return cats.find((c) => c.key === 'recruit') || cats.find((c) => c.template) || null;
+  }
+  function recruitHash() { const rc = recruitCat(); return rc ? forumHash({ cat: rc.key }) : '#/forum'; }
   function catChip(key, extra = '') {
-    return `<a class="cat-chip ${extra}" href="${forumHash({ cat: key })}">${catIcon(key)} ${esc(catName(key))}</a>`;
+    const closed = catClosed(key);
+    return `<a class="cat-chip ${extra}" href="${forumHash({ cat: key })}">${catIcon(key)} ${esc(catName(key))}${closed ? ` · ${icon('lock')}` : ''}</a>`;
   }
   function userBadges(user, withOp = false, isOp = false) {
     const parts = [];
-    if (user.admin) parts.push(`<span class="badge badge-admin">${icon('shield')} Админ</span>`);
+    if (user.prefix) parts.push(prefixBadge(user));
     if (user.role) parts.push(`<span class="badge badge-role">${esc(user.role)}</span>`);
-    if (user.banned) parts.push(`<span class="badge badge-banned">Заблокирован</span>`);
+    if (adminLevel(user) >= 10) parts.push(adminBadge(user));
     if (withOp && isOp) parts.push(`<span class="badge badge-op">Автор темы</span>`);
+    if (user.banned) parts.push(`<span class="badge badge-banned">Заблокирован</span>`);
     return parts.join('');
   }
 
@@ -388,6 +605,8 @@
       case 'fleet': return { name: 'fleet', query };
       case 'roster': return { name: 'roster', query };
       case 'recruit': return { name: 'recruit', query };
+      case 'rules': return { name: 'rules', query };
+      case 'admin': return { name: 'admin', query };
       case 'user': if (segs[1]) return { name: 'user', id: segs[1], query }; break;
     }
     return { name: 'notfound', query };
@@ -403,13 +622,6 @@
     if (opts.sort && opts.sort !== 'active') p.set('sort', opts.sort);
     const qs = p.toString();
     return '#/forum' + (qs ? '?' + qs : '');
-  }
-  function onRoute() {
-    S.route = parseHash();
-    closeMenu();
-    render();
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    if (S.route.name === 'thread') bumpView(S.route.id);
   }
   async function bumpView(id) {
     if (viewed.has(id)) return;
@@ -428,7 +640,7 @@
     } catch (e) {}
   }
   function updateNav() {
-    const map = { home: '#/', forum: '#/forum', thread: '#/forum', fleet: '#/fleet', roster: '#/roster', recruit: '#/recruit' };
+    const map = { home: '#/', forum: '#/forum', thread: '#/forum', fleet: '#/fleet', roster: '#/roster', recruit: '#/recruit', rules: '#/rules', admin: '#/admin' };
     const cur = map[S.route.name] || '';
     document.querySelectorAll('.nav-link').forEach((a) => a.classList.toggle('active', a.getAttribute('href') === cur));
   }
@@ -439,20 +651,29 @@
     const mob = document.getElementById('mobile-auth');
     if (!desk || !mob) return;
     const u = me();
+    const footerLogin = document.getElementById('footer-login-btn');
+    if (footerLogin) footerLogin.hidden = !!u;
+    const footerAdmin = document.getElementById('footer-admin-link');
+    if (footerAdmin) footerAdmin.hidden = !canModerate();
     if (u) {
+      const lvl = adminLevel(u);
+      const color = userColor(u);
+      const lvlText = lvl >= 10 ? ` · ${levelName(lvl).toLowerCase()}` : '';
       desk.innerHTML = `
+        ${lvl >= 10 ? `<a class="btn btn-outline btn-sm pa-link-btn" href="#/admin" title="Панель Администратора">${icon('shield')} ПА</a>` : ''}
         <button class="btn btn-primary btn-sm" type="button" data-action="new-thread">${icon('plus')} Новая тема</button>
         <a class="user-chip" href="#/user/${esc(u.id)}" title="Мой профиль">
           ${avatarHtml(u, 'sm', false)}
-          <span><span class="u-nick">${esc(u.nick)}</span><span class="u-role">${esc(u.role)}${u.admin ? ' · админ' : ''}</span></span>
+          <span><span class="u-nick"${color ? ` style="color:${color}"` : ''}>${esc(u.nick)}</span><span class="u-role">${esc(u.prefix ? `${u.prefix} · ` : '')}${esc(u.role || 'Участник')}${esc(lvlText)}</span></span>
         </a>
         <button class="icon-btn" type="button" data-action="logout" title="Выйти из аккаунта" aria-label="Выйти из аккаунта">${icon('logout')}</button>`;
       mob.innerHTML = `
         <a class="user-chip" href="#/user/${esc(u.id)}">
           ${avatarHtml(u, 'sm', false)}
-          <span><span class="u-nick">${esc(u.nick)}</span><span class="u-role">${esc(u.role)}</span></span>
+          <span><span class="u-nick"${color ? ` style="color:${color}"` : ''}>${esc(u.nick)}</span><span class="u-role">${esc(u.role || 'Участник')}${esc(lvlText)}</span></span>
         </a>
         <button class="btn btn-primary btn-sm" type="button" data-action="new-thread">${icon('plus')} Новая тема</button>
+        ${lvl >= 10 ? `<a class="btn btn-outline btn-sm" href="#/admin">${icon('shield')} Панель Администратора</a>` : ''}
         <button class="btn btn-ghost btn-sm" type="button" data-action="logout">${icon('logout')} Выйти</button>`;
     } else {
       desk.innerHTML = `
@@ -487,6 +708,8 @@
       case 'fleet': return viewFleet(route.query || {});
       case 'roster': return viewRoster(route.query || {});
       case 'recruit': return viewRecruit();
+      case 'rules': return viewRules();
+      case 'admin': return viewAdmin(route.query || {});
       case 'user': return viewUser(route.id);
       default: return viewNotFound();
     }
@@ -515,7 +738,7 @@
         <h3><a href="#/thread/${esc(t.id)}">${esc(t.title)}</a></h3>
         ${compact ? '' : `<p class="tc-snippet">${esc(snippet(t.body, 170))}</p>`}
         <div class="tc-meta">
-          <a href="#/user/${esc(a.id)}">${esc(a.nick)}</a>
+          ${nickLink(a)}
           <span class="dot"></span>
           <span title="${esc(fmtDateTime(t.created_at))}">${timeAgo(t.created_at)}</span>
           ${compact
@@ -535,7 +758,7 @@
   function carCard(c) {
     const owner = getUser(c.owner_id);
     const u = me();
-    const canEdit = !!u && (u.admin || u.id === c.owner_id);
+    const canEdit = !!u && (adminLevel(u) >= 10 || u.id === c.owner_id);
     return `<article class="car-card" style="--car-color:${esc(c.color)}">
       <div class="car-stage">
         <span class="car-model-tag">${esc(c.model)}</span>
@@ -545,7 +768,7 @@
       <div class="car-info">
         <div class="car-owner">
           ${avatarHtml(owner, 'sm')}
-          <div><a class="car-owner-name" href="#/user/${esc(owner.id)}">${esc(owner.nick)}</a><span class="car-owner-role">${esc(owner.role)}</span></div>
+          <div><a class="car-owner-name nick-link" href="#/user/${esc(owner.id)}"${userColor(owner) ? ` style="color:${userColor(owner)}"` : ''}>${esc(owner.nick)}</a><span class="car-owner-role">${esc(owner.role)}</span></div>
         </div>
         <div class="car-plate-row">
           <span class="plate">${esc(c.plate)}</span>
@@ -575,29 +798,33 @@
     </div>`;
   }
   function forumSidebar(activeCat = '') {
-    const cats = CAT_ORDER.map((k) => {
-      const n = S.threads.filter((t) => t.category === k).length;
-      return `<a class="side-cat ${activeCat === k ? 'active' : ''}" href="${forumHash({ cat: k })}"><span class="cat-emoji">${CATS[k].icon}</span><span>${esc(CATS[k].name)}</span><span class="count">${n}</span></a>`;
+    const cats = getCats().map((c) => {
+      const n = S.threads.filter((t) => t.category === c.key).length;
+      return `<a class="side-cat ${activeCat === c.key ? 'active' : ''}" href="${forumHash({ cat: c.key })}"><span class="cat-emoji">${esc(c.icon || '💬')}</span><span>${esc(c.name)}</span>${c.closed ? `<span class="cat-flag" title="Раздел закрыт">${icon('lock')}</span>` : ''}<span class="count">${n}</span></a>`;
     }).join('');
+    const rules = cfg('rules', DEFAULT_RULES);
+    const ruleItems = (rules.items || []).filter((x) => x && (x.title || x.text)).slice(0, 4);
+    const rulesHtml = ruleItems.length
+      ? ruleItems.map((x) => `<li>${icon('check')}<span>${x.title ? `<b>${esc(x.title)}.</b> ` : ''}${esc(x.text || '')}</span></li>`).join('')
+      : `<li>${icon('info')}<span>Правила пока не добавлены — загляни позже.</span></li>`;
+    const helpCat = catByKey('help');
+    const helpHref = helpCat ? forumHash({ cat: helpCat.key }) : '#/forum';
+    const helpName = helpCat ? helpCat.name : 'Помощь новичкам';
     return `
       <div class="side-card">
         <h3>${icon('chat')} Разделы форума</h3>
         <div class="side-cats">${cats}</div>
       </div>
       <div class="side-card">
-        <h3>${icon('shield')} Правила форума</h3>
-        <ul class="rules-list">
-          <li>${icon('check')}<span>Уважаем друг друга — без оскорблений и травли.</span></li>
-          <li>${icon('check')}<span>Без спама, флуда и рекламы не по теме.</span></li>
-          <li>${icon('check')}<span>Заявки в клан — только в разделе «Набор в клан».</span></li>
-          <li>${icon('check')}<span>Создавай темы в подходящем разделе — модераторы помогут.</span></li>
-        </ul>
+        <h3>${icon('shield')} Правила форума <a class="side-more" href="#/rules">Все</a></h3>
+        <ul class="rules-list">${rulesHtml}</ul>
       </div>
       <div class="side-card">
         <h3>${icon('paw')} Нужна помощь?</h3>
-        <p style="font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 13px">Не знаешь, с чего начать в Bobruisk RP или как подать заявку? Загляни в раздел «Помощь новичкам» — там уже есть ответы.</p>
-        <a class="btn btn-outline btn-sm btn-full" href="#/forum?cat=help">${icon('flag')} К гайду новичка</a>
-      </div>`;
+        <p style="font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 13px">Не знаешь, с чего начать в Bobruisk RP или как подать заявку? Загляни в раздел «${esc(helpName)}» — там уже есть ответы.</p>
+        <a class="btn btn-outline btn-sm btn-full" href="${helpHref}">${icon('flag')} К гайду новичка</a>
+      </div>
+      ${renderSidebarWidgets()}`;
   }
 
   /* ---------- Главная ---------- */
@@ -605,15 +832,21 @@
     const members = visibleUsers();
     const latest = S.threads.slice().sort((a, b) => new Date(b.last_activity_at) - new Date(a.last_activity_at)).slice(0, 4);
     const homeCars = S.cars.slice().sort((a, b) => new Date(a.created_at) - new Date(b.created_at)).slice(0, 3);
-    const tickerTexts = ['Porsche 911', 'Только розовые', 'Bobruisk RP', 'ВОЗБУЖДЁННЫЕ КИСКИ', 'Чёрный + розовый', 'Pink power', 'Сборы каждую неделю', 'Мяу-мяу, поехали'];
+    const texts = cfg('texts', DEFAULT_TEXTS);
+    const theme = cfg('theme', DEFAULT_THEME);
+    const accent = isHexColor(theme.accent) ? theme.accent : DEFAULT_THEME.accent;
+    const rawTicker = (Array.isArray(texts.ticker) ? texts.ticker : []).map((x) => String(x || '').trim()).filter(Boolean);
+    const tickerTexts = rawTicker.length ? rawTicker.slice(0, 20) : DEFAULT_TEXTS.ticker.slice();
     const ticker = tickerTexts.concat(tickerTexts).map((x) => `<span class="ticker-item">${esc(x)}<i>✦</i></span>`).join('');
+    const heroBadge = texts.heroBadge ? `<div class="eyebrow-badge"><span class="pulse-dot"></span> ${esc(texts.heroBadge)}</div>` : '';
+    const heroLead = esc(texts.heroLead || '').replace(/\n/g, '<br>');
     return `
     <div class="container">
       <section class="hero">
         <div class="hero-copy">
-          <div class="eyebrow-badge"><span class="pulse-dot"></span> Официальный форум клана · Bobruisk RP</div>
-          <h1 class="hero-title">ВОЗБУЖДЁННЫЕ<br><span class="grad">КИСКИ</span></h1>
-          <p class="hero-lead">Чёрно-розовый клан для тех, кто заводится с пол-оборота. Общайся на форуме, собирайся с нами в <strong>Bobruisk RP</strong> и забирай свой розовый <strong>Porsche 911</strong>.</p>
+          ${heroBadge}
+          <h1 class="hero-title">${esc(texts.heroTitle1 || DEFAULT_TEXTS.heroTitle1)}<br><span class="grad">${esc(texts.heroTitle2 || DEFAULT_TEXTS.heroTitle2)}</span></h1>
+          <p class="hero-lead">${heroLead}</p>
           <div class="hero-actions">
             <button class="btn btn-primary btn-lg" type="button" data-action="recruit-cta">${icon('flag')} Вступить в клан</button>
             <a class="btn btn-ghost btn-lg" href="#/forum">${icon('chat')} Открыть форум</a>
@@ -628,7 +861,7 @@
         <div class="hero-stage" aria-hidden="true">
           <div class="stage-glow"></div>
           <div class="stage-ring"></div>
-          <div class="stage-car">${carSvg('#ff2e93')}</div>
+          <div class="stage-car">${carSvg(accent)}</div>
           <div class="float-chip chip-1"><span class="chip-dot"></span><div><b>Porsche 911</b><small>Turbo S · Неоновая роза</small></div></div>
           <div class="float-chip chip-2"><span class="chip-ic">${icon('paw')}</span><div><b>Все 911 — розовые</b><small>8 оттенков на выбор</small></div></div>
           <div class="float-chip chip-3"><span class="chip-ic">🎮</span><div><b>Bobruisk RP</b><small>наша игровая база</small></div></div>
@@ -636,6 +869,8 @@
       </section>
     </div>
     <div class="ticker" aria-hidden="true"><div class="ticker-track">${ticker}</div></div>
+
+    ${renderHomeWidgets()}
 
     <section class="section">
       <div class="container">
@@ -730,9 +965,10 @@
             <div class="side-card">
               <h3>${icon('chat')} Разделы</h3>
               <div class="side-cats">
-                ${CAT_ORDER.map((k) => `<a class="side-cat" href="${forumHash({ cat: k })}"><span class="cat-emoji">${CATS[k].icon}</span><span>${esc(CATS[k].name)}</span><span class="count">${S.threads.filter((t) => t.category === k).length}</span></a>`).join('')}
+                ${getCats().map((c) => `<a class="side-cat" href="${forumHash({ cat: c.key })}"><span class="cat-emoji">${esc(c.icon || '💬')}</span><span>${esc(c.name)}</span>${c.closed ? `<span class="cat-flag" title="Раздел закрыт">${icon('lock')}</span>` : ''}<span class="count">${S.threads.filter((t) => t.category === c.key).length}</span></a>`).join('')}
               </div>
             </div>
+            ${renderSidebarWidgets()}
           </aside>
         </div>
       </div>
@@ -764,7 +1000,7 @@
   function viewForum(query) {
     const q = String(query.q || '').trim();
     const sort = ['active', 'new', 'popular'].includes(query.sort) ? query.sort : 'active';
-    const cat = CATS[query.cat] ? query.cat : '';
+    const cat = catByKey(query.cat) ? query.cat : '';
     const ql = q.toLowerCase();
     let list = S.threads.filter((t) => {
       if (cat && t.category !== cat) return false;
@@ -817,8 +1053,9 @@
           </form>
           <div class="cat-pills">
             <a class="pill ${!cat ? 'active' : ''}" href="${forumHash({ q, sort })}">Все темы <span class="n">${S.threads.length}</span></a>
-            ${CAT_ORDER.map((k) => `<a class="pill ${cat === k ? 'active' : ''}" href="${forumHash({ cat: k, q, sort })}">${CATS[k].icon} ${esc(CATS[k].short)} <span class="n">${countIn(k)}</span></a>`).join('')}
+            ${getCats().map((c) => `<a class="pill ${cat === c.key ? 'active' : ''}" href="${forumHash({ cat: c.key, q, sort })}">${esc(c.icon || '💬')} ${esc(c.short || c.name)} ${c.closed ? '🔒' : ''} <span class="n">${countIn(c.key)}</span></a>`).join('')}
           </div>
+          ${cat && catClosed(cat) ? `<div class="closed-note">${icon('lock')}<span>Раздел «${esc(catName(cat))}» закрыт: новые темы здесь может создавать только администрация клана.</span></div>` : ''}
           <div class="results-info">${infoParts.join(' · ')}</div>
           ${list.length ? `<div class="thread-list">${list.map((t) => threadCard(t, false)).join('')}</div>` : empty}
         </div>
@@ -830,16 +1067,15 @@
   /* ---------- Страница темы ---------- */
   function replyCard(r, t) {
     const a = getUser(r.author_id);
-    const u = me(), admin = isAdmin();
+    const u = me(), admin = canModerate();
     const mine = !!u && (admin || u.id === r.author_id);
     const liked = !!u && (r.liked_by || []).includes(u.id);
     const edited = r.updated_at && (new Date(r.updated_at) - new Date(r.created_at) > 60000);
     return `<article class="reply-card" id="reply-${esc(r.id)}">
       <div class="reply-head">
         ${avatarHtml(a, 'sm')}
-        <a class="reply-author" href="#/user/${esc(a.id)}">${esc(a.nick)}</a>
-        ${a.role ? `<span class="badge badge-role">${esc(a.role)}</span>` : ''}
-        ${t && a.id === t.author_id ? '<span class="badge badge-op">Автор темы</span>' : ''}
+        ${nickLink(a, 'reply-author')}
+        ${userBadges(a, true, t && a.id === t.author_id)}
         <span class="reply-time" title="${esc(fmtDateTime(r.created_at))}">${timeAgo(r.created_at)}</span>
         ${mine ? `<div class="reply-tools">
           <button class="icon-btn sm" type="button" data-action="edit-reply" data-id="${esc(r.id)}" title="Редактировать ответ" aria-label="Редактировать ответ">${icon('edit')}</button>
@@ -864,7 +1100,7 @@
         </div>
       </div>`;
     }
-    if (t.locked && !isAdmin()) {
+    if (t.locked && !canModerate()) {
       return `<div class="locked-note">${icon('lock')} Тема закрыта — новые ответы недоступны.</div>`;
     }
     return `<form class="reply-form" data-form="reply" data-id="${esc(t.id)}">
@@ -885,8 +1121,8 @@
     const t = S.threads.find((x) => x.id === id);
     if (!t) return viewNotFound('Такой темы нет', 'Возможно, её удалили или ссылка устарела. Загляни в другие разделы форума.');
     const a = getUser(t.author_id);
-    const u = me(), admin = isAdmin();
-    const canEdit = !!u && (admin || u.id === t.author_id) && (!t.locked || admin);
+    const u = me(), admin = canModerate();
+    const canEdit = !!u && (admin || u.id === t.author_id) && (!t.locked || admin) && (!catClosed(t.category) || admin);
     const canDelete = !!u && (admin || u.id === t.author_id);
     const liked = !!u && (t.liked_by || []).includes(u.id);
     const rs = repliesOf(t.id);
@@ -904,7 +1140,7 @@
             <div class="post-top">
               ${avatarHtml(a, 'md')}
               <div class="post-author">
-                <div class="post-author-line"><a class="post-author-name" href="#/user/${esc(a.id)}">${esc(a.nick)}</a>${userBadges(a)}</div>
+                <div class="post-author-line">${nickLink(a, 'post-author-name')}${userBadges(a)}</div>
                 <span class="post-date" title="${esc(fmtDateTime(t.created_at))}">${fmtDateTime(t.created_at)}${edited ? ' · изменено' : ''}</span>
               </div>
               <div class="post-tools-right">
@@ -938,8 +1174,10 @@
           <div class="side-card">
             <div class="side-author">
               ${avatarHtml(a, 'lg')}
-              <a class="side-author-name" href="#/user/${esc(a.id)}">${esc(a.nick)}</a>
+              ${nickLink(a, 'side-author-name')}
+              ${a.prefix ? `<span class="badge badge-prefix">${esc(a.prefix)}</span>` : ''}
               <span class="side-author-role">${esc(a.role || 'Участник клана')}</span>
+              ${adminLevel(a) >= 10 ? adminBadge(a) : ''}
               ${a.status ? `<span class="side-author-status">${esc(a.status)}</span>` : ''}
               ${a.bio ? `<span class="side-author-bio">${esc(snippet(a.bio, 110))}</span>` : ''}
               <span class="side-author-meta">В клане с ${esc(fmtDate(a.created_at))}</span>
@@ -956,6 +1194,7 @@
               <div class="info-row"><span>Лайки</span><b>${t.like_count}</b></div>
             </div>
           </div>
+          ${renderSidebarWidgets()}
         </aside>
       </div>
     </div>`;
@@ -1042,7 +1281,7 @@
       const ra = ROLES.indexOf(a.role), rb = ROLES.indexOf(b.role);
       const na = ra === -1 ? 99 : ra, nb = rb === -1 ? 99 : rb;
       if (na !== nb) return na - nb;
-      if (!!b.admin !== !!a.admin) return (b.admin ? 1 : 0) - (a.admin ? 1 : 0);
+      if (adminLevel(b) !== adminLevel(a)) return adminLevel(b) - adminLevel(a);
       return String(a.nick).localeCompare(String(b.nick), 'ru');
     });
     const pills = [`<a class="pill ${!roleFilter ? 'active' : ''}" href="#/roster">Все <span class="n">${all.length}</span></a>`]
@@ -1055,7 +1294,7 @@
         <div class="member-banner"${bannerStyle}></div>
         <div class="member-body">
           <div class="member-avatar">${avatarHtml(u, 'lg')}</div>
-          <h3 class="member-name"><a href="#/user/${esc(u.id)}">${esc(u.nick)}</a></h3>
+          <h3 class="member-name">${nickLink(u)}</h3>
           <div class="member-badges">${userBadges(u)} ${!u.role ? '<span class="badge badge-role">Участник клана</span>' : ''}</div>
           ${u.status ? `<p class="member-status">${esc(u.status)}</p>` : ''}
           <p class="member-bio">${esc(u.bio || 'Скромно молчит, но точно что-то замышляет. Загляни в профиль!')}</p>
@@ -1088,7 +1327,10 @@
   /* ---------- Набор в клан ---------- */
   function viewRecruit() {
     const u = me();
-    const recruitThreads = sortedThreadsByActivity(S.threads.filter((t) => t.category === 'recruit')).slice(0, 3);
+    const rc = recruitCat();
+    const recruitKey = rc ? rc.key : '';
+    const recruitName = rc ? rc.name : 'Набор в клан';
+    const recruitThreads = recruitKey ? sortedThreadsByActivity(S.threads.filter((t) => t.category === recruitKey)).slice(0, 3) : [];
     const cta = u
       ? `<button class="btn btn-primary btn-lg" type="button" data-action="apply-clan">${icon('flag')} Подать заявку</button>`
       : `<button class="btn btn-primary btn-lg" type="button" data-action="open-auth" data-tab="register" data-after="apply-clan">${icon('flag')} Зарегистрироваться и подать заявку</button>`;
@@ -1100,7 +1342,7 @@
           <p class="recruit-lead">Ищем активных, весёлых и стильных ребят для чёрно-розовой стаи. Обещаем: скучно не будет — будут сборы, ночные покатушки на розовых 911, фотки и куча общения на форуме.</p>
           <div class="hero-actions" style="margin-bottom:18px">
             ${cta}
-            <a class="btn btn-ghost btn-lg" href="#/forum?cat=recruit">${icon('chat')} Смотреть заявки</a>
+            <a class="btn btn-ghost btn-lg" href="${recruitHash()}">${icon('chat')} Смотреть заявки</a>
           </div>
           ${u ? `<div class="joined-banner">${icon('check')} Ты уже в игре, <b>${esc(u.nick)}</b>! Осталось оформить заявку — шаблон уже подготовлен.</div>` : ''}
         </div>
@@ -1123,7 +1365,7 @@
           </div>
           <div class="steps-grid">
             <article class="step-card"><span class="step-num">01</span><h3>Зарегистрируйся на форуме</h3><p>Придумай ник и пароль. Аккаунт хранится на сервере форума, так что зайти можно с любого устройства.</p></article>
-            <article class="step-card"><span class="step-num">02</span><h3>Заполни заявку</h3><p>Нажми «Подать заявку» — откроется тема в разделе «Набор в клан» с готовым шаблоном. Расскажи о себе и своём опыте в Bobruisk RP.</p></article>
+            <article class="step-card"><span class="step-num">02</span><h3>Заполни заявку</h3><p>Нажми «Подать заявку» — откроется тема в разделе «${esc(recruitName)}» с готовым шаблоном. Расскажи о себе и своём опыте в Bobruisk RP.</p></article>
             <article class="step-card"><span class="step-num">03</span><h3>Получи роль и выбери 911</h3><p>После одобрения заявки лидер или офицер выдаст роль. Загляни в «Автопарк», выбери модель Porsche 911 и свой оттенок розового.</p></article>
           </div>
         </div>
@@ -1167,7 +1409,7 @@
         <div class="container" style="padding:0">
           <div class="section-head split">
             <div><span class="eyebrow">Свежие заявки</span><h2>Кто уже <span class="grad">вступает</span></h2></div>
-            <a class="btn btn-ghost btn-sm" href="#/forum?cat=recruit">Все заявки ${icon('right')}</a>
+            <a class="btn btn-ghost btn-sm" href="${recruitHash()}">Все заявки ${icon('right')}</a>
           </div>
           <div class="thread-list">${recruitThreads.map((t) => threadCard(t, true)).join('')}</div>
         </div>
@@ -1193,32 +1435,70 @@
     </div>`;
   }
 
+  /* ---------- Правила ---------- */
+  function viewRules() {
+    const rules = cfg('rules', DEFAULT_RULES);
+    const items = (Array.isArray(rules.items) ? rules.items : []).filter((x) => x && typeof x === 'object' && (x.title || x.text));
+    const intro = String(rules.intro || '').trim();
+    return `<div class="container">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Живём дружно</span>
+          <h1>Правила <span class="grad">форума</span></h1>
+          <p>${intro ? esc(intro) : 'Коротко о том, как у нас принято общаться.'}</p>
+        </div>
+        <div class="page-head-actions">
+          ${canManage() ? `<a class="btn btn-outline" href="#/admin?tab=rules">${icon('edit')} Редактировать правила</a>` : ''}
+          <a class="btn btn-ghost" href="#/forum">${icon('chat')} На форум</a>
+        </div>
+      </div>
+      ${items.length ? `<div class="rules-page">
+        ${items.map((x, i) => `<article class="rule-card">
+          <span class="rule-num">${String(i + 1).padStart(2, '0')}</span>
+          <div>
+            ${x.title ? `<h2>${esc(x.title)}</h2>` : ''}
+            ${x.text ? `<p>${esc(x.text)}</p>` : ''}
+          </div>
+        </article>`).join('')}
+      </div>` : emptyState({ emoji: '📜', title: 'Правил пока нет', text: 'Администрация ещё не добавила правила форума — загляни позже.', action: canManage() ? `<a class="btn btn-primary btn-sm" href="#/admin?tab=rules">${icon('edit')} Добавить правила</a>` : '' })}
+    </div>`;
+  }
+
   /* ---------- Профиль ---------- */
   function adminCard(target) {
-    if (!isAdmin()) return '';
+    const u = me();
+    if (!u || !canManage()) return '';
     const self = target.id === S.me;
+    const canEdit = canEditTarget(target);
+    const canBan = canBanTarget(target);
+    const canReset = canResetTarget(target);
+    const canDelete = canDeleteTarget(target);
+    if (!canEdit && !canBan && !canReset && !canDelete) return '';
     return `<div class="admin-card">
       <h3>${icon('shield')} Управление участником</h3>
       <p>Действия администрации клана. Изменения сразу сохраняются на сервере.</p>
       <div class="admin-actions">
-        <form class="field-row" data-form="admin-role" data-id="${esc(target.id)}" style="margin:0">
+        ${canEdit ? `<form class="field-row" data-form="admin-role" data-id="${esc(target.id)}" style="margin:0">
           <select class="select" name="role" aria-label="Роль участника">
-            ${!target.role ? `<option value="" selected disabled>Без роли</option>` : ''}
+            ${!target.role || !ROLES.includes(target.role) ? `<option value="" selected disabled>Без роли</option>` : ''}
             ${ROLES.map((r) => `<option value="${esc(r)}" ${target.role === r ? 'selected' : ''}>${esc(r)}</option>`).join('')}
           </select>
           <button class="btn btn-primary" type="submit">${icon('check')} Роль</button>
-        </form>
+        </form>` : ''}
         <div class="field-row">
-          <button class="btn ${target.banned ? 'btn-ghost' : 'btn-danger'}" type="button" data-action="admin-ban" data-id="${esc(target.id)}" ${self ? 'disabled title="Нельзя заблокировать себя"' : ''}>${icon(target.banned ? 'check' : 'ban')} ${target.banned ? 'Разблокировать' : 'Заблокировать'}</button>
-          <button class="btn btn-ghost" type="button" data-action="admin-reset-pw" data-id="${esc(target.id)}">${icon('key')} Сбросить пароль</button>
+          ${canEdit ? `<button class="btn btn-outline" type="button" data-action="admin-user-edit" data-id="${esc(target.id)}">${icon('settings')} Все права</button>` : ''}
+          ${canBan ? `<button class="btn ${target.banned ? 'btn-ghost' : 'btn-danger'}" type="button" data-action="admin-ban" data-id="${esc(target.id)}">${icon(target.banned ? 'check' : 'ban')} ${target.banned ? 'Разблокировать' : 'Заблокировать'}</button>` : ''}
+          ${canReset ? `<button class="btn btn-ghost" type="button" data-action="admin-reset-pw" data-id="${esc(target.id)}">${icon('key')} Сбросить пароль</button>` : ''}
         </div>
+        ${canDelete ? `<div class="field-row"><button class="btn btn-danger btn-full" type="button" data-action="admin-user-delete" data-id="${esc(target.id)}">${icon('trash')} Удалить участника</button></div>` : ''}
+        <a class="admin-card-link" href="#/admin?tab=users">${icon('shield')} Открыть Панель Администратора ${icon('right')}</a>
       </div>
     </div>`;
   }
   function viewUser(id) {
     const u = S.users[id];
     if (!u) return viewNotFound('Участник не найден', 'Возможно, такого профиля нет или ссылка устарела. Загляни в состав клана — там все наши киски.');
-    const self = S.me === id, admin = isAdmin();
+    const self = S.me === id, admin = canModerate();
     if (u.banned && !admin) return viewNotFound('Профиль недоступен', 'Этот участник заблокирован администрацией клана.');
     const car = getUserCar(id);
     const threads = sortedThreadsByActivity(userThreads(id));
@@ -1243,7 +1523,7 @@
           <div class="profile-main">
             <div class="profile-avatar">${avatarHtml(u, 'xl', false)}</div>
             <div class="profile-id">
-              <h1 class="profile-name">${esc(u.nick)}</h1>
+              <h1 class="profile-name"${userColor(u) ? ` style="color:${userColor(u)}"` : ''}>${esc(u.nick)}</h1>
               <div class="profile-badges">${userBadges(u)} ${!u.role ? '<span class="badge badge-role">Участник клана</span>' : ''}</div>
               ${u.status ? `<p class="profile-status">${esc(u.status)}</p>` : (self ? '<p class="profile-status" style="color:var(--muted-2)">Статус не указан — добавь пару слов о себе!</p>' : '')}
             </div>
@@ -1518,28 +1798,39 @@
   }
 
   /* ---------- Темы: создание и редактирование ---------- */
-  const RECRUIT_TEMPLATE = `🐾 Заявка в клан «ВОЗБУЖДЁННЫЕ КИСКИ»\n\n1. Ник в Roblox:\n2. Сколько тебе лет:\n3. Любимая машина в Bobruisk RP:\n4. Опыт в ролевых играх:\n5. Почему хочешь вступить именно к нам:\n6. Готов(а) ездить на розовом Porsche 911 и выбираться на сборы:\n7. Откуда о нас узнал(а):\n\nДополнительно о себе:`;
   function openThreadModal(opts = {}) {
     const u = me();
     if (!u) { openAuth('login', () => openThreadModal(opts)); return; }
     const t = opts.threadId ? S.threads.find((x) => x.id === opts.threadId) : null;
     if (opts.threadId && !t) { toast('Тема не найдена — возможно, её уже удалили.', 'error'); return; }
-    if (t && !isAdmin() && t.author_id !== u.id) { toast('Можно редактировать только свои темы.', 'error'); return; }
+    if (t && !canModerate() && t.author_id !== u.id) { toast('Можно редактировать только свои темы.', 'error'); return; }
+    const cats = getCats();
     const isEdit = !!t;
-    const recruit = !t && (opts.category === 'recruit' || opts.template === 'recruit');
-    const category = t ? t.category : (CATS[opts.category] ? opts.category : (recruit ? 'recruit' : 'talk'));
-    const title = t ? t.title : (recruit ? `Заявка в клан — ${u.nick}` : '');
-    const body = t ? t.body : (recruit ? RECRUIT_TEMPLATE : '');
+    const rc = recruitCat();
+    const requestedRaw = !t && opts.category && catByKey(opts.category) ? opts.category : '';
+    const requestedCat = requestedRaw ? catByKey(requestedRaw) : null;
+    const requested = requestedCat && (!requestedCat.closed || canModerate()) ? requestedRaw : '';
+    const isRecruit = !t && ((opts.template === 'recruit' && !!rc) || (!!rc && requested === rc.key && (opts.template === rc.key || opts.category === rc.key)));
+    const talkCat = cats.find((c) => c.key === 'talk' && (!c.closed || canModerate()));
+    const firstOpen = cats.find((c) => !c.closed || canModerate());
+    let category = t ? t.category : (requested || (talkCat ? talkCat.key : '') || (firstOpen ? firstOpen.key : '') || (rc ? rc.key : ''));
+    if (!t && !category) category = cats[0] ? cats[0].key : 'talk';
+    if (category && !catByKey(category)) category = cats[0] ? cats[0].key : category;
+    const title = t ? t.title : (isRecruit ? `Заявка в клан — ${u.nick}` : '');
+    const body = t ? t.body : (isRecruit ? (catTemplate(category) || DEFAULT_RECRUIT_TEMPLATE) : (catTemplate(category) || ''));
     openModal(`
       <div class="modal-body">
         <button class="modal-close" type="button" data-action="close-modal" aria-label="Закрыть">${icon('x')}</button>
-        <h3 class="modal-title">${isEdit ? 'Редактировать тему' : (recruit ? 'Заявка в клан' : 'Новая тема на форуме')}</h3>
-        <p class="modal-sub">${isEdit ? 'Изменения увидят все участники — тему можно отредактировать в любой момент, пока она не закрыта.' : (recruit ? 'Шаблон уже подготовлен — просто заполни его и при желании дополни своими словами. Лидер или офицер ответит в этой теме.' : 'Задай вопрос, поделись новостью или позови кисок на сбор. Пиши понятно и по делу.')}</p>
-        <form data-form="thread" data-id="${t ? esc(t.id) : ''}" novalidate>
+        <h3 class="modal-title">${isEdit ? 'Редактировать тему' : (isRecruit ? 'Заявка в клан' : 'Новая тема на форуме')}</h3>
+        <p class="modal-sub">${isEdit ? 'Изменения увидят все участники — тему можно отредактировать в любой момент, пока она не закрыта.' : (isRecruit ? 'Шаблон уже подготовлен — просто заполни его и при желании дополни своими словами. Лидер или офицер ответит в этой теме.' : 'Задай вопрос, поделись новостью или позови кисок на сбор. Пиши понятно и по делу.')}</p>
+        <form data-form="thread" data-id="${t ? esc(t.id) : ''}" data-new="${isEdit ? '0' : '1'}" data-tpl="${esc(isEdit ? '' : body)}" novalidate>
           <div class="form-error" hidden></div>
           <div class="field"><label for="th-cat">Раздел форума</label>
-            <select class="select" id="th-cat" name="category" ${recruit ? '' : ''}>
-              ${CAT_ORDER.map((k) => `<option value="${esc(k)}" ${category === k ? 'selected' : ''}>${CATS[k].icon} ${esc(CATS[k].name)}</option>`).join('')}
+            <select class="select" id="th-cat" name="category" data-action="thread-cat">
+              ${cats.map((c) => {
+                const closedForMe = c.closed && !canModerate() && !(t && t.category === c.key);
+                return `<option value="${esc(c.key)}" ${category === c.key ? 'selected' : ''} ${closedForMe ? 'disabled' : ''}>${esc(c.icon || '💬')} ${esc(c.name)}${c.closed ? ' · закрыт' : ''}${c.template ? ' · с шаблоном' : ''}</option>`;
+              }).join('')}
             </select>
           </div>
           <div class="field"><label for="th-title">Заголовок <span class="sub">6–120 символов</span></label><input class="input" id="th-title" name="title" maxlength="120" value="${esc(title)}" placeholder="Коротко о чём тема" required></div>
@@ -1559,7 +1850,9 @@
     const category = String(fd.get('category') || '');
     const title = String(fd.get('title') || '').trim();
     const body = String(fd.get('body') || '').trim();
-    if (!CATS[category]) return setFormError(form, 'Выбери раздел форума.');
+    const cat = catByKey(category);
+    if (!cat) return setFormError(form, 'Выбери раздел форума.');
+    if (cat.closed && !canModerate() && !editId) return setFormError(form, 'Раздел закрыт — новые темы создают только администраторы.');
     if (title.length < 6 || title.length > 120) return setFormError(form, 'Заголовок должен быть от 6 до 120 символов.');
     if (body.length < 10 || body.length > 6000) return setFormError(form, 'Текст темы должен быть от 10 до 6000 символов.');
     setBusy(btn, true);
@@ -1583,7 +1876,7 @@
     if (!u) { openAuth('login', () => openReplyEditModal(id)); return; }
     const r = S.replies.find((x) => x.id === id);
     if (!r) { toast('Ответ не найден — возможно, его уже удалили.', 'error'); return; }
-    if (!isAdmin() && r.author_id !== u.id) { toast('Можно редактировать только свои ответы.', 'error'); return; }
+    if (!canModerate() && r.author_id !== u.id) { toast('Можно редактировать только свои ответы.', 'error'); return; }
     openModal(`
       <div class="modal-body">
         <button class="modal-close" type="button" data-action="close-modal" aria-label="Закрыть">${icon('x')}</button>
@@ -1624,7 +1917,7 @@
       const own = getUserCar(u.id);
       if (own) car = own;
     }
-    if (car && car.owner_id !== u.id && !u.admin) { toast('Можно редактировать только свой автомобиль.', 'error'); return; }
+    if (car && car.owner_id !== u.id && adminLevel(u) < 10) { toast('Можно редактировать только свой автомобиль.', 'error'); return; }
     const isEdit = !!car;
     const owner = car ? getUser(car.owner_id) : u;
     const d = {
@@ -1736,7 +2029,9 @@
   /* ---------- Администрирование ---------- */
   function openAdminResetModal(id) {
     const t = getUser(id);
-    if (!isAdmin()) { toast('Доступно только администрации клана.', 'error'); return; }
+    if (!canManage()) { toast('Сброс пароля доступен кураторам и владельцу форума.', 'error'); return; }
+    if (t._ghost) { toast('Участник не найден.', 'error'); return; }
+    if (!canResetTarget(t)) { toast('Нельзя менять пароль участника с таким же или более высоким уровнем доступа.', 'error'); return; }
     openModal(`
       <div class="modal-body">
         <button class="modal-close" type="button" data-action="close-modal" aria-label="Закрыть">${icon('x')}</button>
@@ -1769,10 +2064,744 @@
     } catch (e) { setFormError(form, e.message); setBusy(btn, false); }
   }
 
+  /* ---------- Панель Администратора ---------- */
+  const ADMIN_TABS = [
+    { id: 'users', name: 'Пользователи и права', short: 'Пользователи', icon: 'users', min: 50 },
+    { id: 'threads', name: 'Темы', short: 'Темы', icon: 'chat', min: 10 },
+    { id: 'cats', name: 'Разделы и шаблоны', short: 'Разделы', icon: 'layout', min: 50 },
+    { id: 'rules', name: 'Правила', short: 'Правила', icon: 'list', min: 50 },
+    { id: 'theme', name: 'Оформление', short: 'Оформление', icon: 'palette', min: 100 },
+    { id: 'html', name: 'HTML и CSS', short: 'HTML/CSS', icon: 'code', min: 100 },
+    { id: 'widgets', name: 'Виджеты', short: 'Виджеты', icon: 'widget', min: 100 },
+    { id: 'texts', name: 'Тексты', short: 'Тексты', icon: 'edit', min: 100 },
+  ];
+  function adminTabs() { return ADMIN_TABS.filter((t) => adminLevel() >= t.min); }
+  function adminQueryHash(tab) { return `#/admin?tab=${encodeURIComponent(tab)}`; }
+  function hexColor(v, fallback) { return isHexColor(v) ? String(v).toLowerCase() : fallback; }
+  async function saveSetting(key, value) {
+    return call('bk_admin_set_setting', { p_token: S.token, p_key: key, p_value: value });
+  }
+  function adminPanelHead(title, text, actions = '') {
+    return `<div class="admin-panel-head"><div><h2>${esc(title)}</h2>${text ? `<p>${text}</p>` : ''}</div>${actions ? `<div class="admin-panel-actions">${actions}</div>` : ''}</div>`;
+  }
+
+  function viewAdmin(query = {}) {
+    const u = me();
+    if (!u) {
+      return `<div class="container"><div class="boot-screen" style="min-height:56vh">
+        <div class="empty-emoji" style="font-size:52px">🔐</div>
+        <h2>Панель Администратора</h2>
+        <p>Войди в аккаунт администрации клана, чтобы открыть управление форумом.</p>
+        <div class="hero-actions" style="margin:6px 0 0;justify-content:center">
+          <button class="btn btn-primary" type="button" data-action="open-auth" data-tab="login">${icon('logout')} Войти</button>
+          <a class="btn btn-ghost" href="#/">На главную</a>
+        </div>
+      </div></div>`;
+    }
+    if (!canModerate()) {
+      return `<div class="container"><div class="boot-screen" style="min-height:56vh">
+        <div class="empty-emoji" style="font-size:52px">🛡️</div>
+        <h2>Доступ ограничен</h2>
+        <p>Панель Администратора доступна помощникам, кураторам и владельцу форума. Твой текущий уровень — «${esc(levelName(adminLevel(u)))}».</p>
+        <div class="hero-actions" style="margin:6px 0 0;justify-content:center"><a class="btn btn-primary" href="#/forum">На форум</a><a class="btn btn-ghost" href="#/user/${esc(u.id)}">Мой профиль</a></div>
+      </div></div>`;
+    }
+    const tabs = adminTabs();
+    const wanted = String(query.tab || '');
+    const active = tabs.find((t) => t.id === wanted) || tabs[0];
+    const body = active.id === 'users' ? adminUsersTab()
+      : active.id === 'threads' ? adminThreadsTab()
+      : active.id === 'cats' ? adminCatsTab()
+      : active.id === 'rules' ? adminRulesTab()
+      : active.id === 'theme' ? adminThemeTab()
+      : active.id === 'html' ? adminHtmlTab()
+      : active.id === 'widgets' ? adminWidgetsTab()
+      : adminTextsTab();
+    const lvl = adminLevel(u);
+    const hiddenTabs = ADMIN_TABS.filter((t) => lvl < t.min);
+    const lockedNote = hiddenTabs.length
+      ? `<div class="admin-locked">${icon('lock')}<span>Тебе недоступны вкладки: ${hiddenTabs.map((t) => `«${esc(t.short)}» (с ${t.min} уровня)`).join(', ')}.</span></div>`
+      : '';
+    const catsCount = getCats().length;
+    return `<div class="container">
+      <div class="admin-shell">
+        <div class="admin-head">
+          <div>
+            <span class="eyebrow">Управление форумом</span>
+            <h1>Панель <span class="grad">Администратора</span></h1>
+            <p>Настройки, права, разделы, правила, оформление и контент сайта. Всё, что ты меняешь здесь, сразу сохраняется на сервере и применяется ко всем страницам.</p>
+            <div class="admin-me">
+              ${avatarHtml(u, 'sm')}
+              <span>${nickSpan(u)} ${u.prefix ? prefixBadge(u) : ''} <span class="badge badge-level-${lvl}">${icon('shield')} ${esc(levelName(lvl))} · уровень ${lvl}</span></span>
+            </div>
+          </div>
+          <div class="page-head-actions">
+            <a class="btn btn-ghost" href="#/forum">${icon('chat')} На форум</a>
+          </div>
+        </div>
+        <div class="admin-stats">
+          <div class="admin-stat"><b>${Object.keys(S.users).length}</b><span>${plural(Object.keys(S.users).length, ['участник', 'участника', 'участников'])}</span></div>
+          <div class="admin-stat"><b>${S.threads.length}</b><span>${plural(S.threads.length, ['тема', 'темы', 'тем'])}</span></div>
+          <div class="admin-stat"><b>${S.replies.length}</b><span>${plural(S.replies.length, ['ответ', 'ответа', 'ответов'])}</span></div>
+          <div class="admin-stat"><b>${catsCount}</b><span>${plural(catsCount, ['раздел', 'раздела', 'разделов'])}</span></div>
+          <div class="admin-stat"><b>${S.cars.length}</b><span>Porsche 911</span></div>
+        </div>
+        <nav class="admin-tabs" aria-label="Разделы панели администратора">
+          ${tabs.map((t) => `<a class="admin-tab ${active.id === t.id ? 'active' : ''}" href="${adminQueryHash(t.id)}">${icon(t.icon)}<span>${esc(t.name)}</span></a>`).join('')}
+        </nav>
+        ${lockedNote}
+        <div class="admin-panel" data-admin-tab="${esc(active.id)}">${body}</div>
+      </div>
+    </div>`;
+  }
+
+  function adminUsersTab() {
+    const lvl = adminLevel();
+    const roleIdx = (u) => { const i = ROLES.indexOf(u.role); return i === -1 ? 99 : i; };
+    const list = Object.values(S.users).sort((a, b) => (adminLevel(b) - adminLevel(a)) || (roleIdx(a) - roleIdx(b)) || String(a.nick).localeCompare(String(b.nick), 'ru'));
+    const rows = list.map((u) => {
+      const isSelf = u.id === S.me;
+      const canEdit = canEditTarget(u), canReset = canResetTarget(u), canDel = canDeleteTarget(u);
+      const actions = [
+        canEdit ? `<button class="icon-btn sm" type="button" data-action="admin-user-edit" data-id="${esc(u.id)}" title="Изменить права и оформление" aria-label="Изменить участника">${icon('edit')}</button>` : '',
+        canReset ? `<button class="icon-btn sm" type="button" data-action="admin-reset-pw" data-id="${esc(u.id)}" title="Сбросить пароль" aria-label="Сбросить пароль">${icon('key')}</button>` : '',
+        canDel ? `<button class="icon-btn sm danger" type="button" data-action="admin-user-delete" data-id="${esc(u.id)}" title="Удалить участника" aria-label="Удалить участника">${icon('trash')}</button>` : '',
+      ].filter(Boolean).join('');
+      return `<tr>
+        <td>
+          <div class="admin-user-cell">
+            ${avatarHtml(u, 'sm')}
+            <div class="admin-user-main">
+              <div class="admin-user-nick">${nickSpan(u)}${u.prefix ? ' ' + prefixBadge(u) : ''}${isSelf ? ' <span class="badge badge-op">это ты</span>' : ''}</div>
+              <div class="admin-user-sub">${u.role ? esc(u.role) : 'Без роли'}${u.roblox_nick ? ` · Roblox: ${esc(u.roblox_nick)}` : ''} · <code class="admin-code">${esc(u.id)}</code></div>
+            </div>
+          </div>
+        </td>
+        <td><span class="badge badge-role">${esc(u.role || 'Участник клана')}</span></td>
+        <td><span class="badge badge-level-${adminLevel(u)}">${icon('shield')} ${esc(levelName(adminLevel(u)))}${adminLevel(u) > 0 ? ` · ${adminLevel(u)}` : ''}</span></td>
+        <td>${u.banned ? '<span class="badge badge-banned">Заблокирован</span>' : '<span class="badge badge-ok">Активен</span>'}</td>
+        <td><div class="admin-row-actions">${actions || '<span class="admin-hint">Нет действий</span>'}</div></td>
+      </tr>`;
+    }).join('');
+    return `${adminPanelHead('Пользователи и права', `Твой уровень — <b>${esc(levelName(lvl))}</b> (${lvl}). Можно управлять участниками с более низким уровнем${lvl >= 100 ? ' и выдавать любые уровни доступа, включая владельца.' : ', а назначать — только уровни ниже своего.'}`, `<button class="btn btn-primary btn-sm" type="button" data-action="admin-user-new">${icon('plus')} Создать участника</button>`)}
+      <div class="admin-levels">
+        ${ACCESS_LEVELS.map((x) => `<div class="admin-level-card ${lvl === x.value ? 'current' : ''}"><b>${x.value} · ${esc(x.name)}</b><span>${esc(x.desc)}</span></div>`).join('')}
+      </div>
+      ${list.length ? `<div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Участник</th><th>Роль в клане</th><th>Доступ</th><th>Статус</th><th>Действия</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>` : emptyState({ emoji: '🐾', title: 'Участников пока нет', text: 'Создай первый аккаунт через кнопку «Создать участника».' })}`;
+  }
+
+  function adminThreadsTab() {
+    const list = S.threads.slice().sort((a, b) => ((b.pinned ? 1 : 0) - (a.pinned ? 1 : 0)) || (new Date(b.last_activity_at || b.created_at) - new Date(a.last_activity_at || a.created_at)));
+    const rows = list.map((t) => {
+      const a = getUser(t.author_id);
+      return `<tr>
+        <td>
+          <div class="admin-thread-title"><a href="#/thread/${esc(t.id)}">${esc(t.title)}</a></div>
+          <div class="admin-user-sub">${catChip(t.category)} · ${nickLink(a)} · ${esc(fmtDateTime(t.created_at))}</div>
+        </td>
+        <td><div class="admin-num"><b>${t.reply_count}</b><span>ответов</span></div></td>
+        <td><div class="admin-num"><b>${t.like_count}</b><span>лайков</span></div></td>
+        <td><div class="admin-num"><b>${t.views}</b><span>просмотров</span></div></td>
+        <td><div class="admin-badges-col">
+          ${t.pinned ? `<span class="badge badge-pin">${icon('pin')} Закреплена</span>` : ''}
+          ${t.locked ? `<span class="badge badge-lock">${icon('lock')} Закрыта</span>` : ''}
+          ${!t.pinned && !t.locked ? '<span class="admin-hint">Обычная</span>' : ''}
+        </div></td>
+        <td><div class="admin-row-actions">
+          <a class="icon-btn sm" href="#/thread/${esc(t.id)}" title="Открыть тему" aria-label="Открыть тему">${icon('eye')}</a>
+          <button class="icon-btn sm" type="button" data-action="edit-thread" data-id="${esc(t.id)}" title="Редактировать тему" aria-label="Редактировать тему">${icon('edit')}</button>
+          <button class="icon-btn sm ${t.pinned ? 'is-on' : ''}" type="button" data-action="toggle-pin" data-id="${esc(t.id)}" title="${t.pinned ? 'Открепить' : 'Закрепить'}" aria-label="${t.pinned ? 'Открепить' : 'Закрепить'}">${icon('pin')}</button>
+          <button class="icon-btn sm ${t.locked ? 'is-on' : ''}" type="button" data-action="toggle-lock" data-id="${esc(t.id)}" title="${t.locked ? 'Открыть' : 'Закрыть'}" aria-label="${t.locked ? 'Открыть' : 'Закрыть'}">${icon('lock')}</button>
+          <button class="icon-btn sm danger" type="button" data-action="delete-thread" data-id="${esc(t.id)}" title="Удалить тему" aria-label="Удалить тему">${icon('trash')}</button>
+        </div></td>
+      </tr>`;
+    }).join('');
+    return `${adminPanelHead('Темы форума', `Модерация всех тем: редактирование, закрепление, закрытие и удаление. Всего тем: <b>${S.threads.length}</b>.`, `<button class="btn btn-primary btn-sm" type="button" data-action="new-thread">${icon('plus')} Новая тема</button>`)}
+      ${list.length ? `<div class="admin-table-wrap"><table class="admin-table">
+        <thead><tr><th>Тема</th><th>Ответы</th><th>Лайки</th><th>Просмотры</th><th>Статус</th><th>Действия</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table></div>` : emptyState({ emoji: '📝', title: 'Тем пока нет', text: 'Создай первую тему — она сразу появится на форуме.', action: `<button class="btn btn-primary btn-sm" type="button" data-action="new-thread">${icon('plus')} Новая тема</button>` })}`;
+  }
+
+  function adminCatsTab() {
+    const cats = getCats();
+    const rows = cats.map((c) => {
+      const count = S.threads.filter((t) => t.category === c.key).length;
+      return `<tr>
+        <td><span class="admin-pos">${Number(c.position) || 0}</span></td>
+        <td><div class="admin-cat-name"><span class="cat-emoji">${esc(c.icon || '💬')}</span><div><b>${esc(c.name)}</b><span class="admin-user-sub">${esc(c.short || c.name)}</span></div></div></td>
+        <td><code class="admin-code">${esc(c.key)}</code></td>
+        <td><div class="admin-num"><b>${count}</b><span>${plural(count, ['тема', 'темы', 'тем'])}</span></div></td>
+        <td><div class="admin-badges-col">
+          ${c.closed ? `<span class="badge badge-lock">${icon('lock')} Закрыт</span>` : '<span class="badge badge-ok">Открыт</span>'}
+          ${c.template ? '<span class="badge badge-role">Шаблон темы</span>' : ''}
+        </div></td>
+        <td>${c.description ? `<span class="admin-desc">${esc(c.description)}</span>` : '<span class="admin-hint">Без описания</span>'}</td>
+        <td><div class="admin-row-actions">
+          <button class="icon-btn sm" type="button" data-action="admin-cat-edit" data-key="${esc(c.key)}" title="Редактировать раздел" aria-label="Редактировать раздел">${icon('edit')}</button>
+          <button class="icon-btn sm danger" type="button" data-action="admin-cat-delete" data-key="${esc(c.key)}" title="Удалить раздел" aria-label="Удалить раздел">${icon('trash')}</button>
+        </div></td>
+      </tr>`;
+    }).join('');
+    return `${adminPanelHead('Разделы и шаблоны', `Разделы форума, их порядок, закрытие и шаблоны новых тем. Разделов: <b>${cats.length} из 30</b>. Кнопка «Редактировать» позволяет переименовать раздел, сменить код (темы переедут автоматически), закрыть его или задать шаблон.`, `<button class="btn btn-primary btn-sm" type="button" data-action="admin-cat-new" ${cats.length >= 30 ? 'disabled' : ''}>${icon('plus')} Новый раздел</button>`)}
+      <div class="admin-table-wrap"><table class="admin-table">
+        <thead><tr><th>#</th><th>Раздел</th><th>Код</th><th>Темы</th><th>Флаги</th><th>Описание</th><th>Действия</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table></div>`;
+  }
+
+  function adminRuleRow(item = {}) {
+    return `<div class="rule-row">
+      <div class="rule-row-head"><span class="rule-row-num"></span><button class="btn btn-ghost btn-sm rule-remove" type="button" data-action="admin-rule-remove">${icon('trash')} Убрать</button></div>
+      <div class="field"><label>Заголовок пункта <span class="sub">до 80 символов</span></label><input class="input" name="rule_title" maxlength="80" value="${esc(item.title || '')}" placeholder="Например: Уважение"></div>
+      <div class="field" style="margin-bottom:0"><label>Текст пункта <span class="sub">до 1000 символов</span></label><textarea class="textarea" name="rule_text" maxlength="1000" rows="3" placeholder="Что именно запрещено или как правильно?">${esc(item.text || '')}</textarea></div>
+    </div>`;
+  }
+  function updateRulesUi() {
+    const wrap = document.getElementById('admin-rules-items');
+    if (!wrap) return;
+    const rows = wrap.querySelectorAll('.rule-row');
+    rows.forEach((r, i) => { const n = r.querySelector('.rule-row-num'); if (n) n.textContent = String(i + 1).padStart(2, '0'); });
+    const cnt = document.getElementById('rules-count'); if (cnt) cnt.textContent = `${rows.length} / 40`;
+    const hint = document.getElementById('rules-empty-hint'); if (hint) hint.hidden = rows.length > 0;
+  }
+  function adminRulesTab() {
+    const rules = cfg('rules', DEFAULT_RULES);
+    const items = Array.isArray(rules.items) ? rules.items.filter((x) => x && typeof x === 'object') : [];
+    return `${adminPanelHead('Правила форума', 'Правила показываются в сайдбаре, на главной и на отдельной странице <a href="#/rules">#/rules</a>. Пункты можно добавлять, менять и удалять; максимум 40 пунктов.')}
+      <form data-form="admin-rules" class="admin-form" novalidate>
+        <div class="form-error" hidden></div>
+        <div class="field"><label for="rules-intro">Вступление <span class="sub">до 1000 символов</span></label><textarea class="textarea" id="rules-intro" name="intro" maxlength="1000" rows="3" placeholder="Коротко о том, как у нас принято общаться…">${esc(rules.intro || '')}</textarea></div>
+        <div class="admin-subhead"><h3>Пункты правил <span class="block-count" id="rules-count">${items.length} / 40</span></h3></div>
+        <div class="rule-rows" id="admin-rules-items">${items.map((x) => adminRuleRow(x)).join('')}</div>
+        <div class="rule-empty-hint" id="rules-empty-hint" ${items.length ? 'hidden' : ''}>Пока нет ни одного пункта — нажми «Добавить пункт».</div>
+        <div class="admin-form-actions">
+          <button class="btn btn-ghost btn-sm" type="button" data-action="admin-rule-add">${icon('plus')} Добавить пункт</button>
+          <button class="btn btn-primary" type="submit">${icon('check')} Сохранить правила</button>
+        </div>
+        <p class="form-note">Пустые пункты (без заголовка и текста) будут отброшены при сохранении.</p>
+      </form>`;
+  }
+
+  function adminThemeTab() {
+    const theme = cfg('theme', DEFAULT_THEME);
+    const t = {
+      accent: hexColor(theme.accent, DEFAULT_THEME.accent),
+      accentSoft: hexColor(theme.accentSoft, DEFAULT_THEME.accentSoft),
+      accentDeep: hexColor(theme.accentDeep, DEFAULT_THEME.accentDeep),
+      bg: hexColor(theme.bg, DEFAULT_THEME.bg),
+      customCss: String(theme.customCss || ''),
+    };
+    const colorField = (name, label, val, hint) => `<div class="field"><label for="th-${name}">${label} <span class="sub">${hint}</span></label>
+      <div class="color-row">
+        <input type="color" class="color-picker" data-color-picker="${name}" value="${val}" aria-label="${esc(label)}">
+        <input class="input color-hex" id="th-${name}" name="${name}" data-color-hex="${name}" maxlength="7" value="${val}" placeholder="#RRGGBB" autocomplete="off" spellcheck="false">
+      </div>
+    </div>`;
+    return `${adminPanelHead('Оформление и тема', 'Акцентные цвета, фон и собственный CSS. Цвета меняют кнопки, ссылки, значки и подсветки по всему сайту; CSS применяется после основных стилей и позволяет донастроить любые элементы.')}
+      <form data-form="admin-theme" class="admin-form" novalidate>
+        <div class="form-error" hidden></div>
+        <div class="admin-subhead"><h3>Пресеты палитры</h3></div>
+        <div class="theme-presets">
+          ${THEME_PRESETS.map((p) => `<button class="theme-preset ${p.accent.toLowerCase() === t.accent && p.bg.toLowerCase() === t.bg ? 'active' : ''}" type="button" data-action="admin-theme-preset" data-accent="${p.accent}" data-accent-soft="${p.accentSoft}" data-accent-deep="${p.accentDeep}" data-bg="${p.bg}"><i style="background:linear-gradient(135deg, ${p.accent}, ${p.accentSoft})"></i><span>${esc(p.name)}</span></button>`).join('')}
+        </div>
+        <div class="theme-grid">
+          ${colorField('accent', 'Основной акцент', t.accent, 'кнопки, вкладки, ссылки')}
+          ${colorField('accentSoft', 'Светлый акцент', t.accentSoft, 'заголовки, градиенты')}
+          ${colorField('accentDeep', 'Глубокий акцент', t.accentDeep, 'тени, градиенты')}
+          ${colorField('bg', 'Фон сайта', t.bg, 'фон страниц и шапки')}
+        </div>
+        <div class="theme-preview" data-theme-preview style="--pv-accent:${t.accent};--pv-soft:${t.accentSoft};--pv-deep:${t.accentDeep};--pv-bg:${t.bg}">
+          <div class="theme-preview-card">
+            <span class="theme-preview-badge">Предпросмотр</span>
+            <b>ВОЗБУЖДЁННЫЕ КИСКИ</b>
+            <p>Так будут выглядеть кнопки и акценты после сохранения.</p>
+            <span class="theme-preview-btn">Кнопка</span>
+          </div>
+        </div>
+        <div class="field"><label for="th-customCss">Свой CSS <span class="sub">до 20000 символов</span></label><textarea class="textarea code-area" id="th-customCss" name="customCss" maxlength="20000" rows="9" spellcheck="false" placeholder="/* Например: скрыть бегущую строку */&#10;.ticker { display: none; }">${esc(t.customCss)}</textarea></div>
+        <div class="admin-form-actions">
+          <button class="btn btn-ghost" type="button" data-action="admin-theme-reset">${icon('refresh')} Сбросить к стандартной теме</button>
+          <button class="btn btn-primary" type="submit">${icon('check')} Сохранить оформление</button>
+        </div>
+      </form>`;
+  }
+
+  function adminHtmlTab() {
+    const html = cfg('html', DEFAULT_HTML);
+    return `${adminPanelHead('HTML и CSS', 'HTML-блоки вставляются на всех страницах: верхний — сразу под шапкой сайта, нижний — после основного содержимого, перед подвалом. Собственный CSS и виджеты настраиваются на соседних вкладках.')}
+      <form data-form="admin-html" class="admin-form" novalidate>
+        <div class="form-error" hidden></div>
+        <div class="field"><label for="html-top">HTML под шапкой <span class="sub">до 10000 символов</span></label><textarea class="textarea code-area" id="html-top" name="top" maxlength="10000" rows="8" spellcheck="false" placeholder="&lt;div class=&quot;my-banner&quot;&gt;Сбор в субботу в 20:00!&lt;/div&gt;">${esc(html.top || '')}</textarea></div>
+        <div class="field"><label for="html-bottom">HTML перед подвалом <span class="sub">до 10000 символов</span></label><textarea class="textarea code-area" id="html-bottom" name="bottom" maxlength="10000" rows="8" spellcheck="false" placeholder="&lt;section class=&quot;my-block&quot;&gt;…&lt;/section&gt;">${esc(html.bottom || '')}</textarea></div>
+        <div class="admin-form-actions"><button class="btn btn-primary" type="submit">${icon('check')} Сохранить HTML-блоки</button></div>
+        <p class="form-note">HTML вставляется как есть (без экранирования) — используй его только для доверенного оформления. Теги &lt;script&gt; при вставке не выполняются; стили и разметка работают.</p>
+      </form>`;
+  }
+
+  function adminWidgetsTab() {
+    const list = getWidgets();
+    const posNames = { home: 'Главная', sidebar: 'Сайдбар', footer: 'Подвал' };
+    const cards = list.map((w, i) => `<article class="admin-widget-card">
+      <div class="admin-widget-head">
+        <span class="badge badge-role">${esc(posNames[w.position] || 'Сайдбар')}</span>
+        <div class="admin-row-actions">
+          <button class="icon-btn sm" type="button" data-action="admin-widget-edit" data-index="${i}" title="Редактировать виджет" aria-label="Редактировать виджет">${icon('edit')}</button>
+          <button class="icon-btn sm danger" type="button" data-action="admin-widget-remove" data-index="${i}" title="Удалить виджет" aria-label="Удалить виджет">${icon('trash')}</button>
+        </div>
+      </div>
+      <h3>${esc(w.title || 'Без заголовка')}</h3>
+      <div class="widget-html widget-preview">${w.html || '<span class="admin-hint">Пустой виджет</span>'}</div>
+    </article>`).join('');
+    return `${adminPanelHead('Виджеты', `Свои HTML-блоки в трёх местах сайта: на главной (после бегущей строки), в сайдбаре (главная, форум, темы) и в подвале. Виджетов: <b>${list.length} из 12</b>.`, `<button class="btn btn-primary btn-sm" type="button" data-action="admin-widget-new" ${list.length >= 12 ? 'disabled' : ''}>${icon('plus')} Добавить виджет</button>`)}
+      ${list.length ? `<div class="admin-widgets-grid">${cards}</div>` : emptyState({ emoji: '🧩', title: 'Виджетов пока нет', text: 'Добавь первый виджет — например, баннер сбора, обратный отсчёт или плашку со ссылкой на Discord.', action: `<button class="btn btn-primary btn-sm" type="button" data-action="admin-widget-new">${icon('plus')} Добавить виджет</button>` })}`;
+  }
+
+  function adminTextsTab() {
+    const texts = cfg('texts', DEFAULT_TEXTS);
+    const ticker = Array.isArray(texts.ticker) ? texts.ticker : DEFAULT_TEXTS.ticker;
+    return `${adminPanelHead('Тексты сайта', 'Заголовки главной страницы, бегущая строка, описание и примечание в подвале. Всё сразу обновляется на сайте после сохранения.')}
+      <form data-form="admin-texts" class="admin-form" novalidate>
+        <div class="form-error" hidden></div>
+        <div class="field"><label for="tx-heroBadge">Плашка над заголовком <span class="sub">до 120 символов</span></label><input class="input" id="tx-heroBadge" name="heroBadge" maxlength="120" value="${esc(texts.heroBadge || '')}"></div>
+        <div class="form-split">
+          <div class="field"><label for="tx-heroTitle1">Заголовок главной — строка 1 <span class="sub">до 40</span></label><input class="input" id="tx-heroTitle1" name="heroTitle1" maxlength="40" value="${esc(texts.heroTitle1 || '')}"></div>
+          <div class="field"><label for="tx-heroTitle2">Заголовок главной — строка 2 <span class="sub">до 40</span></label><input class="input" id="tx-heroTitle2" name="heroTitle2" maxlength="40" value="${esc(texts.heroTitle2 || '')}"></div>
+        </div>
+        <div class="field"><label for="tx-heroLead">Текст под заголовком <span class="sub">до 600 символов</span></label><textarea class="textarea" id="tx-heroLead" name="heroLead" maxlength="600" rows="3">${esc(texts.heroLead || '')}</textarea></div>
+        <div class="field"><label for="tx-ticker">Бегущая строка <span class="sub">по одной фразе в строке · до 20 фраз, каждая до 48 символов · пусто — стандартные</span></label><textarea class="textarea" id="tx-ticker" name="ticker" rows="6" spellcheck="false" placeholder="Porsche 911">${esc(ticker.join('\n'))}</textarea></div>
+        <div class="field"><label for="tx-footerText">Текст о клане в подвале <span class="sub">до 600 символов</span></label><textarea class="textarea" id="tx-footerText" name="footerText" maxlength="600" rows="3">${esc(texts.footerText || '')}</textarea></div>
+        <div class="field"><label for="tx-footerNote">Примечание в подвале <span class="sub">до 400 символов</span></label><textarea class="textarea" id="tx-footerNote" name="footerNote" maxlength="400" rows="2">${esc(texts.footerNote || '')}</textarea></div>
+        <div class="admin-form-actions">
+          <button class="btn btn-ghost" type="button" data-action="admin-texts-reset">${icon('refresh')} Сбросить к стандартным</button>
+          <button class="btn btn-primary" type="submit">${icon('check')} Сохранить тексты</button>
+        </div>
+      </form>`;
+  }
+
+  /* ---------- ПА: модалки и сохранение ---------- */
+  function syncThemePreview(form) {
+    const pv = form.querySelector('[data-theme-preview]');
+    if (!pv) return;
+    const get = (k) => { const el = form.querySelector(`[data-color-hex="${k}"]`); return el && isHexColor(String(el.value || '').trim()) ? String(el.value).trim().toLowerCase() : null; };
+    const a = get('accent'), s = get('accentSoft'), d = get('accentDeep'), b = get('bg');
+    if (a) pv.style.setProperty('--pv-accent', a);
+    if (s) pv.style.setProperty('--pv-soft', s);
+    if (d) pv.style.setProperty('--pv-deep', d);
+    if (b) pv.style.setProperty('--pv-bg', b);
+  }
+  function updateUserPreview(form) {
+    const pv = form.querySelector('[data-user-preview]');
+    if (!pv) return;
+    const colorEl = form.querySelector('[name="nick_color"]');
+    const prefixEl = form.querySelector('[name="prefix"]');
+    const roleEl = form.querySelector('[name="role"]');
+    const nickInput = form.querySelector('[name="nick"]');
+    const nickEl = pv.querySelector('[data-pv-nick]');
+    const pvPrefix = pv.querySelector('[data-pv-prefix]');
+    const pvRole = pv.querySelector('[data-pv-role]');
+    const c = colorEl ? String(colorEl.value || '').trim() : '';
+    if (nickEl) {
+      if (nickInput) nickEl.textContent = String(nickInput.value || '').trim() || 'Новый участник';
+      nickEl.style.color = isHexColor(c) ? c : '#fff';
+    }
+    const p = prefixEl ? String(prefixEl.value || '').trim() : '';
+    if (pvPrefix) { pvPrefix.textContent = p; pvPrefix.hidden = !p; }
+    if (pvRole) pvRole.textContent = roleEl ? roleEl.value : '';
+  }
+
+  function openUserModal(id = '') {
+    if (!canManage()) { toast('Управление участниками доступно кураторам и владельцу форума.', 'error'); return; }
+    const isNew = !id;
+    const target = isNew ? null : getUser(id);
+    if (!isNew && target._ghost) { toast('Участник не найден.', 'error'); return; }
+    if (!isNew && !canEditTarget(target)) { toast('Нельзя менять участника с таким же или более высоким уровнем доступа.', 'error'); return; }
+    const self = !isNew && target.id === S.me;
+    const curLevel = isNew ? 0 : adminLevel(target);
+    const allowedLevels = isNew
+      ? ACCESS_LEVELS.filter((x) => canAssignLevel(x.value, null))
+      : (self ? ACCESS_LEVELS.filter((x) => x.value === curLevel) : ACCESS_LEVELS.filter((x) => canAssignLevel(x.value, target)));
+    const roleVal = isNew ? 'Новобранец' : (ROLES.includes(target.role) ? target.role : 'Новобранец');
+    const colorVal = isNew ? '' : (userColor(target) ? userColor(target).toLowerCase() : '');
+    const prefixVal = isNew ? '' : (target.prefix || '');
+    const banAllowed = !isNew && !self && canBanTarget(target);
+    openModal(`
+      <div class="modal-body">
+        <button class="modal-close" type="button" data-action="close-modal" aria-label="Закрыть">${icon('x')}</button>
+        <h3 class="modal-title">${isNew ? 'Новый участник' : 'Права и оформление участника'}</h3>
+        <p class="modal-sub">${isNew ? 'Аккаунт создаётся сразу, вход в него — по указанному паролю. Передай ник и пароль участнику лично.' : `Участник <b style="color:${userColor(target) || '#fff'}">${esc(target.nick)}</b> · <code class="admin-code">${esc(target.id)}</code>`}</p>
+        <form data-form="admin-user" data-id="${isNew ? '' : esc(target.id)}" data-new="${isNew ? '1' : '0'}" novalidate>
+          <div class="form-error" hidden></div>
+          ${isNew ? `
+            <div class="form-split">
+              <div class="field"><label for="au-nick">Ник на форуме <span class="sub">2–24 символа</span></label><input class="input" id="au-nick" name="nick" maxlength="24" autocomplete="off" placeholder="Например, Розовая_Пантера" required></div>
+              <div class="field"><label for="au-roblox">Ник в Roblox <span class="sub">необязательно</span></label><input class="input" id="au-roblox" name="roblox_nick" maxlength="24" autocomplete="off" placeholder="Roblox-ник"></div>
+            </div>
+            <div class="field"><label for="au-pass">Пароль <span class="sub">от 6 до 72 символов</span></label><input class="input" id="au-pass" name="password" type="text" maxlength="72" autocomplete="off" placeholder="Пароль для входа" required></div>` : ''}
+          <div class="form-split">
+            <div class="field"><label for="au-role">Роль в клане</label>
+              <select class="select" id="au-role" name="role">
+                ${ROLES.map((r) => `<option value="${esc(r)}" ${roleVal === r ? 'selected' : ''}>${esc(r)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="field"><label for="au-level">Уровень доступа${self ? ' <span class="sub">свой изменить нельзя</span>' : ''}</label>
+              ${self ? `<input class="input" value="${esc(levelName(curLevel))} · ${curLevel}" disabled>` : `<select class="select" id="au-level" name="admin_level">
+                ${allowedLevels.map((x) => `<option value="${x.value}" ${curLevel === x.value ? 'selected' : ''}>${x.value} · ${esc(x.name)}</option>`).join('')}
+              </select>`}
+            </div>
+          </div>
+          <div class="field"><label for="au-color">Цвет ника <span class="sub">пусто — обычный цвет</span></label>
+            <div class="color-row">
+              <input type="color" class="color-picker" data-color-picker="nick_color" value="${colorVal || '#ff7eb6'}" aria-label="Цвет ника">
+              <input class="input color-hex" id="au-color" name="nick_color" data-color-hex="nick_color" maxlength="7" value="${colorVal}" placeholder="#ff7eb6" autocomplete="off" spellcheck="false">
+            </div>
+          </div>
+          <div class="field"><label for="au-prefix">Префикс <span class="sub">до 28 символов</span></label><input class="input" id="au-prefix" name="prefix" maxlength="28" value="${esc(prefixVal)}" placeholder="Например: 👑 Владелец"></div>
+          ${banAllowed ? `<label class="check-toggle" style="margin-bottom:14px"><input type="checkbox" name="banned" ${target.banned ? 'checked' : ''}><span>${icon('ban')} Заблокировать участника <em>все его сессии будут завершены</em></span></label>` : ''}
+          <div class="user-preview" data-user-preview>
+            <span class="admin-hint">Предпросмотр:</span>
+            <span class="nick" data-pv-nick style="color:${colorVal || '#fff'}">${esc(isNew ? 'Новый участник' : target.nick)}</span>
+            <span class="badge badge-prefix" data-pv-prefix ${prefixVal ? '' : 'hidden'}>${esc(prefixVal)}</span>
+            <span class="badge badge-role" data-pv-role>${esc(roleVal)}</span>
+          </div>
+          <p class="form-note">${isNew ? 'Новый участник не входит в аккаунт автоматически — он сможет войти сам по нику и паролю.' : (self ? 'Ты редактируешь себя: можно поменять роль, цвет ника и префикс. Уровень доступа и блокировка себе недоступны.' : 'Изменения применяются сразу. Ник, Roblox-ник и пароль участник меняет в своём профиле (пароль — также кнопкой «Сбросить пароль»).')}</p>
+          <div class="modal-actions">
+            <button class="btn btn-ghost" type="button" data-action="close-modal">Отмена</button>
+            <button class="btn btn-primary" type="submit">${icon(isNew ? 'plus' : 'check')} ${isNew ? 'Создать участника' : 'Сохранить изменения'}</button>
+          </div>
+        </form>
+      </div>`, { className: 'modal-lg' });
+  }
+  async function submitAdminUser(form) {
+    const fd = new FormData(form);
+    const btn = form.querySelector('button[type="submit"]');
+    const isNew = form.dataset.new === '1';
+    setFormError(form, '');
+    const role = String(fd.get('role') || '');
+    const colorRaw = String(fd.get('nick_color') || '').trim().toLowerCase();
+    const prefix = String(fd.get('prefix') || '').trim();
+    if (!ROLES.includes(role)) return setFormError(form, 'Выбери роль из списка.');
+    if (colorRaw && !isHexColor(colorRaw)) return setFormError(form, 'Цвет ника должен быть в формате #RRGGBB или пустым.');
+    if (prefix.length > 28) return setFormError(form, 'Префикс — максимум 28 символов.');
+    const fields = { role, nick_color: colorRaw, prefix };
+    if (isNew) {
+      const nick = String(fd.get('nick') || '').trim();
+      const password = String(fd.get('password') || '');
+      const roblox = String(fd.get('roblox_nick') || '').trim();
+      const lvl = String(fd.get('admin_level') || '0');
+      if (nick.length < 2 || nick.length > 24) return setFormError(form, 'Ник должен быть от 2 до 24 символов.');
+      if (!/^[A-Za-zА-Яа-яЁё0-9 _.\-]+$/.test(nick)) return setFormError(form, 'В нике можно использовать буквы, цифры, пробел, точку, дефис и _.');
+      if (password.length < 6 || password.length > 72) return setFormError(form, 'Пароль должен быть от 6 до 72 символов.');
+      if (roblox.length > 24) return setFormError(form, 'Ник в Roblox — максимум 24 символа.');
+      if (!['0', '10', '50', '100'].includes(lvl)) return setFormError(form, 'Некорректный уровень доступа.');
+      fields.nick = nick; fields.password = password; fields.roblox_nick = roblox; fields.admin_level = lvl;
+    } else {
+      const targetId = form.dataset.id;
+      const target = getUser(targetId);
+      if (!canEditTarget(target)) return setFormError(form, 'Нельзя менять участника с таким же или более высоким уровнем доступа.');
+      if (targetId !== S.me) {
+        const lvlEl = form.querySelector('[name="admin_level"]');
+        if (lvlEl) fields.admin_level = String(lvlEl.value || '0');
+        const banEl = form.querySelector('[name="banned"]');
+        if (banEl) fields.banned = banEl.checked ? 'true' : 'false';
+      }
+    }
+    setBusy(btn, true);
+    try {
+      if (isNew) {
+        await call('bk_admin_create_user', { p_token: S.token, p_fields: fields });
+        await refresh({ keepScroll: true });
+        closeModal();
+        toast(`Участник «${fields.nick}» создан 🐾`, 'ok');
+      } else {
+        await call('bk_admin_update_user', { p_token: S.token, p_target_id: form.dataset.id, p_fields: fields });
+        await refresh({ keepScroll: true });
+        closeModal();
+        toast('Данные участника обновлены ✨', 'ok');
+      }
+    } catch (e) { setFormError(form, e.message); setBusy(btn, false); }
+  }
+
+  function openCatModal(key = '') {
+    if (!canManage()) { toast('Разделы форума доступны кураторам и владельцу.', 'error'); return; }
+    const isEdit = !!key;
+    const cat = isEdit ? catByKey(key) : null;
+    if (isEdit && !cat) { toast('Раздел не найден.', 'error'); return; }
+    const cats = getCats();
+    if (!isEdit && cats.length >= 30) { toast('Уже 30 разделов — это максимум.', 'error'); return; }
+    const d = {
+      key: cat ? cat.key : '',
+      name: cat ? cat.name : '',
+      short: cat ? (cat.short || '') : '',
+      icon: cat ? (cat.icon || '💬') : '💬',
+      description: cat ? (cat.description || '') : '',
+      position: cat ? String(Number(cat.position) || 0) : String(cats.reduce((m, c) => Math.max(m, Number(c.position) || 0), 0) + 1),
+      closed: !!(cat && cat.closed),
+      template: cat ? (cat.template || '') : '',
+    };
+    openModal(`
+      <div class="modal-body">
+        <button class="modal-close" type="button" data-action="close-modal" aria-label="Закрыть">${icon('x')}</button>
+        <h3 class="modal-title">${isEdit ? 'Редактировать раздел' : 'Новый раздел форума'}</h3>
+        <p class="modal-sub">${isEdit ? 'Можно переименовать раздел, сменить код (все темы переедут автоматически), поменять иконку, порядок, закрыть раздел или задать шаблон для новых тем.' : 'Новый раздел сразу появится в меню форума, в сайдбаре и в подвале сайта.'}</p>
+        <form data-form="admin-cat" data-key="${isEdit ? esc(cat.key) : ''}" novalidate>
+          <div class="form-error" hidden></div>
+          <div class="form-split">
+            <div class="field"><label for="ac-key">Код раздела <span class="sub">латиница, цифры, - и _, 2–24</span></label><input class="input" id="ac-key" name="key" maxlength="24" value="${esc(d.key)}" placeholder="например, garage" autocomplete="off" spellcheck="false" style="text-transform:lowercase" required></div>
+            <div class="field"><label for="ac-icon">Иконка <span class="sub">эмодзи</span></label><input class="input" id="ac-icon" name="icon" maxlength="16" value="${esc(d.icon)}" placeholder="💬"></div>
+          </div>
+          <div class="form-split">
+            <div class="field"><label for="ac-name">Название <span class="sub">2–40 символов</span></label><input class="input" id="ac-name" name="name" maxlength="40" value="${esc(d.name)}" placeholder="Например, Гараж и тюнинг" required></div>
+            <div class="field"><label for="ac-short">Короткое имя <span class="sub">до 24 символов, для вкладок</span></label><input class="input" id="ac-short" name="short" maxlength="24" value="${esc(d.short)}" placeholder="Если пусто — возьмётся название"></div>
+          </div>
+          <div class="form-split">
+            <div class="field"><label for="ac-pos">Позиция в списке <span class="sub">0–9999, меньше — выше</span></label><input class="input" id="ac-pos" name="position" type="number" min="0" max="9999" step="1" value="${esc(d.position)}"></div>
+            <div class="field"><label>Доступ</label><label class="check-toggle" style="margin-top:4px"><input type="checkbox" name="closed" ${d.closed ? 'checked' : ''}><span>${icon('lock')} Закрытый раздел <em>новые темы создают только администраторы</em></span></label></div>
+          </div>
+          <div class="field"><label for="ac-desc">Описание <span class="sub">до 240 символов</span></label><textarea class="textarea" id="ac-desc" name="description" maxlength="240" rows="2" placeholder="О чём этот раздел?">${esc(d.description)}</textarea></div>
+          <div class="field"><label for="ac-template">Шаблон темы <span class="sub">до 6000 символов, необязательно</span></label><textarea class="textarea code-area" id="ac-template" name="template" maxlength="6000" rows="6" placeholder="Текст, который подставится в новую тему этого раздела (например, шаблон заявки).">${esc(d.template)}</textarea></div>
+          <p class="form-note">${isEdit ? `Если изменить код раздела «${esc(cat.key)}», все темы и ссылки переедут на новый код автоматически.` : 'Шаблон подставляется в новую тему, если выбрать этот раздел (и при подаче заявки, если у раздела есть шаблон).'}</p>
+          <div class="modal-actions">
+            <button class="btn btn-ghost" type="button" data-action="close-modal">Отмена</button>
+            <button class="btn btn-primary" type="submit">${icon('check')} ${isEdit ? 'Сохранить раздел' : 'Создать раздел'}</button>
+          </div>
+        </form>
+      </div>`, { className: 'modal-lg' });
+  }
+  async function submitAdminCat(form) {
+    const fd = new FormData(form);
+    const btn = form.querySelector('button[type="submit"]');
+    setFormError(form, '');
+    const key = String(fd.get('key') || '').trim().toLowerCase();
+    const original = String(form.dataset.key || '').trim().toLowerCase();
+    const name = String(fd.get('name') || '').trim();
+    const short = String(fd.get('short') || '').trim();
+    const icon = String(fd.get('icon') || '').trim();
+    const description = String(fd.get('description') || '').trim();
+    const template = String(fd.get('template') || '').trim();
+    const posRaw = String(fd.get('position') || '').trim();
+    const closed = fd.get('closed') ? 'true' : 'false';
+    if (!/^[a-z0-9][a-z0-9_-]{1,23}$/.test(key)) return setFormError(form, 'Код раздела — от 2 до 24 символов: латиница, цифры, дефис и _.');
+    if (name.length < 2 || name.length > 40) return setFormError(form, 'Название раздела — от 2 до 40 символов.');
+    if (short.length > 24) return setFormError(form, 'Короткое имя — максимум 24 символа.');
+    if (Array.from(icon).length > 16) return setFormError(form, 'Иконка раздела — один эмодзи (до 16 символов).');
+    if (description.length > 240) return setFormError(form, 'Описание раздела — максимум 240 символов.');
+    if (template.length > 6000) return setFormError(form, 'Шаблон темы — максимум 6000 символов.');
+    const fields = { name, short, icon, description, closed, template };
+    if (posRaw !== '') {
+      if (!/^[0-9]{1,4}$/.test(posRaw) || Number(posRaw) > 9999) return setFormError(form, 'Позиция — целое число от 0 до 9999.');
+      fields.position = posRaw;
+    }
+    if (original) fields.original_key = original;
+    setBusy(btn, true);
+    try {
+      const res = await call('bk_admin_save_category', { p_token: S.token, p_key: key, p_fields: fields });
+      await refresh({ keepScroll: true });
+      closeModal();
+      toast(original ? (res && res.renamed ? 'Раздел переименован — темы перенесены автоматически ✨' : 'Раздел сохранён ✨') : 'Раздел создан ✨', 'ok');
+    } catch (e) { setFormError(form, e.message); setBusy(btn, false); }
+  }
+  function openCatDeleteModal(key) {
+    if (!canManage()) { toast('Удалять разделы могут кураторы и владелец форума.', 'error'); return; }
+    const cats = getCats();
+    const cat = catByKey(key);
+    if (!cat) { toast('Раздел не найден.', 'error'); return; }
+    if (cats.length <= 1) { toast('Нельзя удалить последний раздел — на форуме должен остаться хотя бы один.', 'error'); return; }
+    const inCat = S.threads.filter((t) => t.category === key);
+    const others = cats.filter((c) => c.key !== key);
+    openModal(`
+      <div class="modal-body">
+        <button class="modal-close" type="button" data-action="close-modal" aria-label="Закрыть">${icon('x')}</button>
+        <h3 class="modal-title">Удалить раздел «${esc(cat.name)}»?</h3>
+        <p class="modal-sub">Раздел будет удалён навсегда. ${inCat.length ? `В нём ${inCat.length} ${plural(inCat.length, ['тема', 'темы', 'тем'])} — выбери раздел, куда их перенести.` : 'Тем в этом разделе нет, так что переносить ничего не нужно.'}</p>
+        <form data-form="admin-cat-delete" data-key="${esc(key)}" novalidate>
+          <div class="form-error" hidden></div>
+          ${inCat.length ? `<div class="field"><label for="acd-move">Перенести темы в раздел</label>
+            <select class="select" id="acd-move" name="move_to" required>
+              <option value="" selected disabled>Выбери раздел…</option>
+              ${others.map((c) => `<option value="${esc(c.key)}">${esc(c.icon || '💬')} ${esc(c.name)}</option>`).join('')}
+            </select></div>
+            <div class="admin-move-list">${inCat.slice(0, 6).map((t) => `<span>${icon('chat')} ${esc(snippet(t.title, 46))}</span>`).join('')}${inCat.length > 6 ? `<span>…и ещё ${inCat.length - 6}</span>` : ''}</div>` : ''}
+          <div class="modal-actions">
+            <button class="btn btn-ghost" type="button" data-action="close-modal">Отмена</button>
+            <button class="btn btn-danger" type="submit">${icon('trash')} Удалить раздел</button>
+          </div>
+        </form>
+      </div>`);
+  }
+  async function submitAdminCatDelete(form) {
+    const fd = new FormData(form);
+    const btn = form.querySelector('button[type="submit"]');
+    setFormError(form, '');
+    const moveTo = String(fd.get('move_to') || '');
+    const key = form.dataset.key || '';
+    const inCat = S.threads.some((t) => t.category === key);
+    if (inCat && !moveTo) return setFormError(form, 'Выбери раздел, куда перенести темы.');
+    setBusy(btn, true);
+    try {
+      const res = await call('bk_admin_delete_category', { p_token: S.token, p_key: key, p_move_to: moveTo });
+      await refresh({ keepScroll: true });
+      closeModal();
+      toast(res && res.moved ? `Раздел удалён, темы перенесены (${res.moved}) ✨` : 'Раздел удалён.', 'ok');
+    } catch (e) { setFormError(form, e.message); setBusy(btn, false); }
+  }
+  async function submitAdminRules(form) {
+    const fd = new FormData(form);
+    const btn = form.querySelector('button[type="submit"]');
+    setFormError(form, '');
+    const intro = String(fd.get('intro') || '').trim();
+    const rows = Array.from(form.querySelectorAll('#admin-rules-items .rule-row'));
+    const items = rows.map((r) => ({
+      title: String((r.querySelector('[name="rule_title"]') || {}).value || '').trim(),
+      text: String((r.querySelector('[name="rule_text"]') || {}).value || '').trim(),
+    })).filter((x) => x.title || x.text);
+    if (intro.length > 1000) return setFormError(form, 'Вступление к правилам — максимум 1000 символов.');
+    if (items.length > 40) return setFormError(form, 'Правил — максимум 40 пунктов.');
+    for (const it of items) {
+      if (it.title.length > 80) return setFormError(form, 'Заголовок пункта правил — максимум 80 символов.');
+      if (it.text.length > 1000) return setFormError(form, 'Текст пункта правил — максимум 1000 символов.');
+    }
+    setBusy(btn, true);
+    try {
+      await saveSetting('rules', { intro, items });
+      await refresh({ keepScroll: true });
+      toast('Правила сохранены 📜', 'ok');
+    } catch (e) { setFormError(form, e.message); setBusy(btn, false); }
+  }
+  async function submitAdminTheme(form) {
+    const fd = new FormData(form);
+    const btn = form.querySelector('button[type="submit"]');
+    setFormError(form, '');
+    const theme = {
+      accent: String(fd.get('accent') || '').trim().toLowerCase(),
+      accentSoft: String(fd.get('accentSoft') || '').trim().toLowerCase(),
+      accentDeep: String(fd.get('accentDeep') || '').trim().toLowerCase(),
+      bg: String(fd.get('bg') || '').trim().toLowerCase(),
+      customCss: String(fd.get('customCss') || ''),
+    };
+    const names = { accent: 'Основной акцент', accentSoft: 'Светлый акцент', accentDeep: 'Глубокий акцент', bg: 'Фон сайта' };
+    for (const k of Object.keys(names)) {
+      if (!isHexColor(theme[k])) return setFormError(form, `${names[k]}: цвет должен быть в формате #RRGGBB.`);
+    }
+    if (theme.customCss.length > 20000) return setFormError(form, 'Свой CSS — максимум 20000 символов.');
+    setBusy(btn, true);
+    try {
+      await saveSetting('theme', theme);
+      await refresh({ keepScroll: true });
+      toast('Оформление сохранено 🎨', 'ok');
+    } catch (e) { setFormError(form, e.message); setBusy(btn, false); }
+  }
+  async function submitAdminHtml(form) {
+    const fd = new FormData(form);
+    const btn = form.querySelector('button[type="submit"]');
+    setFormError(form, '');
+    const html = { top: String(fd.get('top') || ''), bottom: String(fd.get('bottom') || '') };
+    if (html.top.length > 10000 || html.bottom.length > 10000) return setFormError(form, 'Каждый HTML-блок — максимум 10000 символов.');
+    setBusy(btn, true);
+    try {
+      await saveSetting('html', html);
+      await refresh({ keepScroll: true });
+      toast('HTML-блоки сохранены 🧩', 'ok');
+    } catch (e) { setFormError(form, e.message); setBusy(btn, false); }
+  }
+  function openWidgetModal(index = '') {
+    if (!isOwner()) { toast('Виджеты доступны только владельцу форума.', 'error'); return; }
+    const list = getWidgets();
+    const isEdit = index !== '' && index !== null && index !== undefined;
+    const i = Number(index);
+    const w = isEdit ? list[i] : null;
+    if (isEdit && !w) { toast('Виджет не найден.', 'error'); return; }
+    if (!isEdit && list.length >= 12) { toast('Виджетов — максимум 12.', 'error'); return; }
+    const d = { title: w && w.title ? w.title : '', html: w && w.html ? w.html : '', position: w && ['home', 'sidebar', 'footer'].includes(w.position) ? w.position : 'sidebar' };
+    openModal(`
+      <div class="modal-body">
+        <button class="modal-close" type="button" data-action="close-modal" aria-label="Закрыть">${icon('x')}</button>
+        <h3 class="modal-title">${isEdit ? 'Редактировать виджет' : 'Новый виджет'}</h3>
+        <p class="modal-sub">Виджет — это блок с твоим HTML, который появится в выбранном месте сайта. Например, баннер сбора, обратный отсчёт или красивая плашка со ссылкой.</p>
+        <form data-form="admin-widget" data-index="${isEdit ? String(i) : ''}" novalidate>
+          <div class="form-error" hidden></div>
+          <div class="form-split">
+            <div class="field"><label for="aw-title">Заголовок <span class="sub">до 60 символов</span></label><input class="input" id="aw-title" name="title" maxlength="60" value="${esc(d.title)}" placeholder="Например, Сбор в субботу"></div>
+            <div class="field"><label for="aw-pos">Где показывать</label>
+              <select class="select" id="aw-pos" name="position">
+                <option value="sidebar" ${d.position === 'sidebar' ? 'selected' : ''}>Сайдбар (главная, форум, темы)</option>
+                <option value="home" ${d.position === 'home' ? 'selected' : ''}>Главная (после бегущей строки)</option>
+                <option value="footer" ${d.position === 'footer' ? 'selected' : ''}>Подвал сайта</option>
+              </select>
+            </div>
+          </div>
+          <div class="field"><label for="aw-html">HTML виджета <span class="sub">до 5000 символов</span></label><textarea class="textarea code-area" id="aw-html" name="html" maxlength="5000" rows="9" spellcheck="false" placeholder="&lt;div style=&quot;padding:14px;border-radius:16px&quot;&gt;…&lt;/div&gt;">${esc(d.html)}</textarea></div>
+          <p class="form-note">HTML вставляется как есть. Тег &lt;script&gt; при вставке не выполняется — для оформления используй HTML и инлайн-стили (или добавь CSS во вкладке «Оформление»).</p>
+          <div class="modal-actions">
+            <button class="btn btn-ghost" type="button" data-action="close-modal">Отмена</button>
+            <button class="btn btn-primary" type="submit">${icon('check')} ${isEdit ? 'Сохранить виджет' : 'Добавить виджет'}</button>
+          </div>
+        </form>
+      </div>`, { className: 'modal-lg' });
+  }
+  async function submitAdminWidget(form) {
+    const fd = new FormData(form);
+    const btn = form.querySelector('button[type="submit"]');
+    setFormError(form, '');
+    const list = getWidgets().map((w) => ({ title: String(w.title || ''), html: String(w.html || ''), position: ['home', 'sidebar', 'footer'].includes(w.position) ? w.position : 'sidebar' }));
+    const title = String(fd.get('title') || '').trim();
+    const html = String(fd.get('html') || '');
+    const position = String(fd.get('position') || 'sidebar');
+    if (title.length > 60) return setFormError(form, 'Заголовок виджета — максимум 60 символов.');
+    if (html.length > 5000) return setFormError(form, 'HTML виджета — максимум 5000 символов.');
+    if (!['home', 'sidebar', 'footer'].includes(position)) return setFormError(form, 'Выбери место для виджета.');
+    if (!title && !html.trim()) return setFormError(form, 'Заполни заголовок или HTML виджета.');
+    const idxRaw = form.dataset.index || '';
+    if (idxRaw === '') {
+      if (list.length >= 12) return setFormError(form, 'Виджетов — максимум 12.');
+      list.push({ title, html, position });
+    } else {
+      const i = Number(idxRaw);
+      if (!Number.isInteger(i) || i < 0 || i >= list.length) return setFormError(form, 'Виджет не найден — обнови страницу.');
+      list[i] = { title, html, position };
+    }
+    setBusy(btn, true);
+    try {
+      await saveSetting('widgets', list);
+      await refresh({ keepScroll: true });
+      closeModal();
+      toast(idxRaw === '' ? 'Виджет добавлен 🧩' : 'Виджет сохранён 🧩', 'ok');
+    } catch (e) { setFormError(form, e.message); setBusy(btn, false); }
+  }
+  async function submitAdminTexts(form) {
+    const fd = new FormData(form);
+    const btn = form.querySelector('button[type="submit"]');
+    setFormError(form, '');
+    const texts = {
+      heroBadge: String(fd.get('heroBadge') || '').trim(),
+      heroTitle1: String(fd.get('heroTitle1') || '').trim(),
+      heroTitle2: String(fd.get('heroTitle2') || '').trim(),
+      heroLead: String(fd.get('heroLead') || '').trim(),
+      ticker: String(fd.get('ticker') || '').split(/\r?\n/).map((x) => x.trim()).filter(Boolean),
+      footerText: String(fd.get('footerText') || '').trim(),
+      footerNote: String(fd.get('footerNote') || '').trim(),
+    };
+    if (texts.heroBadge.length > 120 || texts.heroTitle1.length > 40 || texts.heroTitle2.length > 40 || texts.heroLead.length > 600 || texts.footerText.length > 600 || texts.footerNote.length > 400) return setFormError(form, 'Один из текстов слишком длинный.');
+    if (texts.ticker.length > 20) return setFormError(form, 'В бегущей строке — максимум 20 фраз.');
+    if (texts.ticker.some((x) => x.length > 48)) return setFormError(form, 'Каждая фраза бегущей строки — до 48 символов.');
+    setBusy(btn, true);
+    try {
+      await saveSetting('texts', texts);
+      await refresh({ keepScroll: true });
+      toast('Тексты сохранены ✨', 'ok');
+    } catch (e) { setFormError(form, e.message); setBusy(btn, false); }
+  }
+
   /* ---------- Действия ---------- */
   function openApply() {
     closeMenu();
-    const after = () => openThreadModal({ category: 'recruit', template: 'recruit' });
+    const rc = recruitCat();
+    const after = () => openThreadModal(rc ? { category: rc.key, template: rc.key } : {});
     if (!S.me) openAuth('register', after); else after();
   }
   async function toggleLike(kind, id) {
@@ -1871,7 +2900,8 @@
       case 'open-auth': {
         closeMenu();
         const tab = el.dataset.tab || 'login';
-        const after = el.dataset.after === 'apply-clan' ? () => openThreadModal({ category: 'recruit', template: 'recruit' }) : null;
+        const rc0 = recruitCat();
+        const after = el.dataset.after === 'apply-clan' ? () => openThreadModal(rc0 ? { category: rc0.key, template: rc0.key } : {}) : null;
         if (S.me) { if (after) after(); } else openAuth(tab, after);
         break;
       }
@@ -1960,6 +2990,7 @@
         const t = getUser(el.dataset.id);
         if (!t || t._ghost) break;
         if (t.id === S.me) { toast('Нельзя заблокировать самого себя.', 'error'); break; }
+        if (!canBanTarget(t)) { toast('Нельзя заблокировать участника с таким же или более высоким уровнем доступа.', 'error'); break; }
         const banning = !t.banned;
         const ok = await confirmDialog({
           title: banning ? 'Заблокировать участника?' : 'Разблокировать участника?',
@@ -1975,6 +3006,96 @@
         break;
       }
       case 'admin-reset-pw': openAdminResetModal(el.dataset.id); break;
+      case 'admin-user-new': openUserModal(''); break;
+      case 'admin-user-edit': openUserModal(el.dataset.id); break;
+      case 'admin-user-delete': {
+        const t = getUser(el.dataset.id);
+        if (!t || t._ghost) break;
+        if (!canDeleteTarget(t)) { toast('Нельзя удалить этого участника.', 'error'); break; }
+        const th = userThreads(t.id).length, rp = userReplies(t.id).length, car = getUserCar(t.id);
+        const ok = await confirmDialog({
+          title: 'Удалить участника?',
+          text: `Участник ${t.nick} будет удалён навсегда вместе со своими темами (${th}), ответами (${rp})${car ? ', автомобилем Porsche 911' : ''} и лайками. Отменить это действие нельзя.`,
+          ok: 'Удалить участника', danger: true,
+        });
+        if (!ok) break;
+        try {
+          await call('bk_admin_delete_user', { p_token: S.token, p_target_id: t.id });
+          await refresh({ keepScroll: true });
+          toast(`Участник ${t.nick} удалён.`, 'info');
+        } catch (e) { toast(e.message || 'Не удалось удалить участника.', 'error'); }
+        break;
+      }
+      case 'admin-cat-new': openCatModal(''); break;
+      case 'admin-cat-edit': openCatModal(el.dataset.key); break;
+      case 'admin-cat-delete': openCatDeleteModal(el.dataset.key); break;
+      case 'admin-rule-add': {
+        const wrap = document.getElementById('admin-rules-items');
+        if (!wrap) break;
+        if (wrap.querySelectorAll('.rule-row').length >= 40) { toast('Правил — максимум 40 пунктов.', 'error'); break; }
+        wrap.insertAdjacentHTML('beforeend', adminRuleRow());
+        updateRulesUi();
+        const last = wrap.querySelector('.rule-row:last-child input');
+        if (last) { try { last.focus(); } catch (e) {} }
+        break;
+      }
+      case 'admin-rule-remove': {
+        const row = el.closest('.rule-row');
+        if (row) row.remove();
+        updateRulesUi();
+        break;
+      }
+      case 'admin-widget-new': openWidgetModal(''); break;
+      case 'admin-widget-edit': openWidgetModal(el.dataset.index); break;
+      case 'admin-widget-remove': {
+        const idx = Number(el.dataset.index);
+        const list = getWidgets();
+        if (!Number.isInteger(idx) || idx < 0 || idx >= list.length) break;
+        const w = list[idx];
+        const ok = await confirmDialog({ title: 'Удалить виджет?', text: `Виджет «${w.title || 'Без заголовка'}» будет удалён с сайта.`, ok: 'Удалить виджет', danger: true });
+        if (!ok) break;
+        const next = list.slice(); next.splice(idx, 1);
+        try {
+          await saveSetting('widgets', next);
+          await refresh({ keepScroll: true });
+          toast('Виджет удалён.', 'info');
+        } catch (e) { toast(e.message || 'Не удалось удалить виджет.', 'error'); }
+        break;
+      }
+      case 'admin-theme-preset': {
+        const form = el.closest('form');
+        if (!form) break;
+        const vals = { accent: el.dataset.accent, accentSoft: el.dataset.accentSoft, accentDeep: el.dataset.accentDeep, bg: el.dataset.bg };
+        Object.keys(vals).forEach((k) => {
+          if (!isHexColor(vals[k])) return;
+          const hex = form.querySelector(`[data-color-hex="${k}"]`); if (hex) hex.value = vals[k].toLowerCase();
+          const pk = form.querySelector(`[data-color-picker="${k}"]`); if (pk) pk.value = vals[k].toLowerCase();
+        });
+        form.querySelectorAll('.theme-preset').forEach((b) => b.classList.toggle('active', b === el));
+        syncThemePreview(form);
+        toast('Палитра подставлена — нажми «Сохранить оформление», чтобы применить.', 'info');
+        break;
+      }
+      case 'admin-theme-reset': {
+        const ok = await confirmDialog({ title: 'Сбросить оформление?', text: 'Цвета вернутся к стандартной чёрно-розовой теме, а собственный CSS будет очищен. Это сразу применится на сайте.', ok: 'Сбросить тему', danger: true });
+        if (!ok) break;
+        try {
+          await saveSetting('theme', { ...DEFAULT_THEME });
+          await refresh({ keepScroll: true });
+          toast('Тема сброшена к стандартной 🎨', 'ok');
+        } catch (e) { toast(e.message || 'Не удалось сбросить тему.', 'error'); }
+        break;
+      }
+      case 'admin-texts-reset': {
+        const ok = await confirmDialog({ title: 'Сбросить тексты?', text: 'Заголовки главной, бегущая строка и тексты подвала вернутся к стандартным.', ok: 'Сбросить тексты', danger: true });
+        if (!ok) break;
+        try {
+          await saveSetting('texts', { ...DEFAULT_TEXTS, ticker: DEFAULT_TEXTS.ticker.slice() });
+          await refresh({ keepScroll: true });
+          toast('Тексты сброшены к стандартным ✨', 'ok');
+        } catch (e) { toast(e.message || 'Не удалось сбросить тексты.', 'error'); }
+        break;
+      }
       default: break;
     }
   }
@@ -2015,7 +3136,7 @@
         prevent();
         const fd = new FormData(form);
         const cat = String(fd.get('cat') || '');
-        go(forumHash({ cat: CATS[cat] ? cat : '', q: String(fd.get('q') || '').trim(), sort: String(fd.get('sort') || 'active') }));
+        go(forumHash({ cat: catByKey(cat) ? cat : '', q: String(fd.get('q') || '').trim(), sort: String(fd.get('sort') || 'active') }));
         break;
       }
       case 'login': prevent(); submitAuth(form, 'login'); break;
@@ -2028,6 +3149,14 @@
       case 'password': prevent(); submitPassword(form); break;
       case 'admin-reset': prevent(); submitAdminReset(form); break;
       case 'admin-role': prevent(); submitAdminRole(form); break;
+      case 'admin-user': prevent(); submitAdminUser(form); break;
+      case 'admin-cat': prevent(); submitAdminCat(form); break;
+      case 'admin-cat-delete': prevent(); submitAdminCatDelete(form); break;
+      case 'admin-rules': prevent(); submitAdminRules(form); break;
+      case 'admin-theme': prevent(); submitAdminTheme(form); break;
+      case 'admin-html': prevent(); submitAdminHtml(form); break;
+      case 'admin-widget': prevent(); submitAdminWidget(form); break;
+      case 'admin-texts': prevent(); submitAdminTexts(form); break;
       default: break;
     }
   }
@@ -2038,11 +3167,44 @@
       const form = el.closest('form');
       const fd = form ? new FormData(form) : null;
       const cat = fd ? String(fd.get('cat') || '') : '';
-      go(forumHash({ cat: CATS[cat] ? cat : '', q: fd ? String(fd.get('q') || '').trim() : '', sort: el.value }));
+      go(forumHash({ cat: catByKey(cat) ? cat : '', q: fd ? String(fd.get('q') || '').trim() : '', sort: el.value }));
     } else if (el.dataset.action === 'fleet-sort') {
       go(fleetHash({ shade: (S.route.query && S.route.query.shade) || '', sort: el.value }));
+    } else if (el.dataset.action === 'thread-cat') {
+      const form = el.closest('form');
+      if (!form || form.dataset.new !== '1') return;
+      const bodyEl = form.querySelector('[name="body"]');
+      if (!bodyEl) return;
+      const prevTpl = form.dataset.tpl || '';
+      const cur = bodyEl.value;
+      if (cur.trim() === '' || cur === prevTpl) {
+        const nextTpl = catTemplate(el.value) || '';
+        bodyEl.value = nextTpl;
+        form.dataset.tpl = nextTpl;
+      }
     } else if (el.dataset.uploadField) {
       handleUpload(el);
+    } else if (el.closest && el.closest('form[data-form="admin-user"]')) {
+      updateUserPreview(el.closest('form'));
+    }
+  }
+  function onInput(ev) {
+    const el = ev.target;
+    if (!el || !el.dataset || !el.closest) return;
+    const form = el.closest('form');
+    if (el.dataset.colorPicker) {
+      const hex = form ? form.querySelector(`[data-color-hex="${el.dataset.colorPicker}"]`) : null;
+      if (hex) hex.value = String(el.value || '').toLowerCase();
+    } else if (el.dataset.colorHex !== undefined) {
+      const val = String(el.value || '').trim();
+      if (isHexColor(val)) {
+        const pk = form ? form.querySelector(`[data-color-picker="${el.dataset.colorHex}"]`) : null;
+        if (pk) pk.value = val.toLowerCase();
+      }
+    }
+    if (form) {
+      if (form.matches('[data-form="admin-theme"]')) syncThemePreview(form);
+      if (form.matches('[data-form="admin-user"]')) updateUserPreview(form);
     }
   }
   function onKey(ev) {
@@ -2075,6 +3237,7 @@
     document.addEventListener('click', onClick);
     document.addEventListener('submit', onSubmit);
     document.addEventListener('change', onChange);
+    document.addEventListener('input', onInput);
     document.addEventListener('keydown', onKey);
     window.addEventListener('hashchange', onRoute);
     S.loading = true;

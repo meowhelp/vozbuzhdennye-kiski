@@ -89,12 +89,16 @@
     </div>
   </header>
 
+  <div id="html-top-slot" class="html-slot"></div>
+
   <main id="app" class="app">
     <div class="boot-screen">
       <div class="boot-spinner"></div>
       <p>Загружаем клан…</p>
     </div>
   </main>
+
+  <div id="html-bottom-slot" class="html-slot"></div>
 
   <footer class="footer">
     <div class="container">
@@ -107,7 +111,7 @@
               <span class="brand-main">КИСКИ <em>911</em></span>
             </span>
           </a>
-          <p>Чёрно-розовый клан в Bobruisk RP. Розовые Porsche 911 у каждого, дружное общение и форум, который живёт круглосуточно.</p>
+          <p id="footer-text">Чёрно-розовый клан в Bobruisk RP. Розовые Porsche 911 у каждого, дружное общение и форум, который живёт круглосуточно.</p>
           <div class="footer-tags">
             <span>🐾 Pink &amp; Black</span><span>🏎️ Porsche 911</span><span>🎮 Bobruisk RP</span>
           </div>
@@ -121,24 +125,29 @@
         </div>
         <div class="footer-col">
           <h4>Разделы форума</h4>
-          <a href="#/forum?cat=news">Новости клана</a>
-          <a href="#/forum?cat=recruit">Набор в клан</a>
-          <a href="#/forum?cat=fleet">Автопарк 911</a>
-          <a href="#/forum?cat=events">Сборы и ивенты</a>
-          <a href="#/forum?cat=talk">Флудилка</a>
-          <a href="#/forum?cat=help">Помощь новичкам</a>
+          <div id="footer-cats" class="footer-cats">
+            <a href="#/forum?cat=news">📣 Новости клана</a>
+            <a href="#/forum?cat=recruit">🐾 Набор в клан</a>
+            <a href="#/forum?cat=fleet">🏎️ Автопарк 911</a>
+            <a href="#/forum?cat=events">📅 Сборы и ивенты</a>
+            <a href="#/forum?cat=talk">💬 Флудилка</a>
+            <a href="#/forum?cat=help">🧭 Помощь новичкам</a>
+          </div>
         </div>
         <div class="footer-col">
           <h4>Полезное</h4>
           <a href="https://www.roblox.com/games/13636013760/Bobruisk-RP" target="_blank" rel="noopener">Bobruisk RP на Roblox ↗</a>
           <a href="https://github.com/meowhelp/vozbuzhdennye-kiski" target="_blank" rel="noopener">Исходный код на GitHub ↗</a>
+          <a href="#/rules">Правила форума</a>
+          <a id="footer-admin-link" href="#/admin" hidden>🛡️ Панель Администратора</a>
           <button class="footer-link-btn" type="button" data-action="recruit-cta">Подать заявку</button>
-          <button class="footer-link-btn" type="button" data-action="open-auth" data-tab="login">Вход на форум</button>
+          <button class="footer-link-btn" type="button" data-action="open-auth" data-tab="login" id="footer-login-btn">Вход на форум</button>
         </div>
       </div>
+      <div id="footer-widgets" class="footer-widgets" hidden></div>
       <div class="footer-bottom">
         <span>© <span id="year">2026</span> ВОЗБУЖДЁННЫЕ КИСКИ. Фан-сайт клана.</span>
-        <span>Не связан с Roblox Corporation или DevStudioRBX. Сделано с 💗 для Bobruisk RP.</span>
+        <span id="footer-note">Не связан с Roblox Corporation или DevStudioRBX. Сделано с 💗 для Bobruisk RP.</span>
       </div>
     </div>
   </footer>
